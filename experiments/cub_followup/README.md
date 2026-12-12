@@ -4,7 +4,11 @@
 
 ## 업로드와 실행
 
-`cub_followup_upload.zip`을 PC에서 풀면 노트북 세 개, `cub_followup_runtime.zip`, 이 안내문과 `checksums.json`이 나온다. 모델 가중치와 원본 이미지는 포함하지 않는다.
+저장소 루트에서 `python -m experiments.cub_followup.build_package --output outputs/colab_followup_team`을 실행한다. 생성된 `cub_followup_upload.zip`에는 기존 자료를 사용하는 노트북 세 개, 재생성 노트북 한 개, `cub_followup_runtime.zip`, 이 안내문과 `checksums.json`이 들어 있다. 같은 빌드의 노트북과 ZIP을 함께 사용한다. 모델 가중치와 원본 이미지는 포함하지 않는다.
+
+Colab 보안 비밀 `ONDEVICE_TEAM_EMAILS`에 본인을 포함한 전원의 Google 계정을 쉼표로 구분해 등록한다. 입력 검사 후 각자의 `PROJECT_ROOT / RUN_NAME` 결과 폴더를 팀원 전원에게 공유한다. 학습을 시작할 때 권한이 확인되지 않으면 중단한다. `auto`는 기존 Teacher와 Student 원본의 다운로드 가능 여부도 조회한다. 실험 종료 후 실제 공유할 파일도 [Drive 권한 검사](../../GIT_UPLOAD_GUIDE.md#drive-권한-검사)를 거친다.
+
+기존 실행의 코드 식별자가 다르면 새 ZIP으로 이어서 학습할 수 없다. 진행 중인 실험은 원래 노트북과 ZIP을 유지하고 공유 링크를 별도로 검사한다.
 
 1. Colab에서 L4 GPU 런타임을 선택한다. 기존 학습 환경은 Python 3.13, torch 2.11.0+cu130, torchvision 0.26.0+cu130, NumPy 2.1.3, Pillow 11.3.0이다.
 2. 노트북을 업로드하고 첫 설정 셀의 `PROJECT_ROOT`, `DATA_ROOT`, `TINY_WEIGHTS`를 실제 경로에 맞춘다. Drive 결과 폴더는 기존 `온디바이스AI` 폴더 아래 새 `cub_pruning_tiny_followup_v1`이다.

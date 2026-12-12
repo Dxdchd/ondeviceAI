@@ -85,6 +85,10 @@ experiment = Experiment(PROJECT_ROOT, DATA_ROOT, run_name=RUN_NAME)
 print("패키지 검증 완료:", experiment.code_id)
 '''.replace("RUNTIME_SHA_PLACEHOLDER", runtime_sha)
     output = []
+    sharing = ("각자 사용하는 결과 폴더에 팀원 전원을 뷰어 이상으로 공유한다. "
+               "Colab 보안 비밀 ONDEVICE_TEAM_EMAILS에 본인을 포함한 팀원 전원의 Google 계정을 쉼표로 구분해 "
+               "등록하고 노트북 액세스를 허용한다. Drive 마운트와 인증에 같은 계정을 사용한다. "
+               "권한 검사는 공유 설정을 변경하지 않는다.")
     for index, (name, title) in enumerate(zip(NAMES, titles)):
         destination = REPO / "notebooks" / (name + ".ipynb")
         if scaffold:
@@ -107,7 +111,7 @@ STOP_AFTER_EPOCH = 1
             config += 'ACTION = "status"\n'
         cells = [cell("markdown", f"# {title}\n\n{explanations[index]}\n\n"
                       "가중치와 데이터는 이 노트북에 포함하지 않는다. 같은 실험의 노트북은 순차 실행하고 같은 Drive 결과 폴더를 사용한다. "
-                      "처음에는 설정과 입력을 확인하고 짧게 실행한 뒤 전체 학습으로 넘어간다."),
+                      "처음에는 설정과 입력을 확인하고 짧게 실행한 뒤 전체 학습으로 넘어간다.\n\n" + sharing),
                  cell("markdown", "## 1. 실행 설정\n\n"
                       "`PROJECT_ROOT`는 기존 실험 파일이 있는 Drive 폴더다. `DATA_ROOT`는 CUB 메타데이터와 images 폴더가 있는 위치다. "
                       "`RUN_NAME`은 새 결과 폴더 이름이다. `RUNTIME_ZIP`이 없으면 업로드 창이 열린다. "
@@ -167,7 +171,12 @@ else:
             help_text = "`explore`는 seed 42 탐색, `confirm`은 필요한 추가 seed와 Tiny KD, `freeze`는 최종 조건 고정, "
             help_text += "`evaluate`는 Test 평가와 그래프 작성이다. `auto`는 Teacher 준비부터 최종 평가까지 순차 진행한다. "
             help_text += "auto도 첫 실행에서는 STOP_AFTER_EPOCH=1로 짧게 확인한다. 확인 후 None으로 바꾸면 저장 지점부터 이어간다."
-        cells += [cell("markdown", "## 6. 실행\n\n" + help_text), cell("code", action),
+        mode = ('"prune"', '"tiny"', 'ACTION')[index]
+        run_check = 'START_TRAINING and ACTION != "status"' if index == 2 else 'START_TRAINING'
+        guard = ('from ondevice_drive_access import check_followup\n'
+                 f'if {run_check}:\n'
+                 f'    check_followup(experiment, {mode})\n')
+        cells += [cell("markdown", "## 6. 실행\n\n" + help_text), cell("code", guard + action),
                   cell("markdown", "## 7. 소요 시간과 다음 단계\n\n"
                        "시간은 실제 완료 epoch로 추정한다. 데이터 다운로드, Taylor calibration, 체크포인트 저장 시간은 별도다. "
                        "재개할 때 같은 설정 셀을 사용한다. 강제 종료로 WRITER_LOCK이 남았으면 이전 세션이 종료됐는지 확인하고 "
@@ -191,7 +200,7 @@ else:
         cell("markdown", "# 원본 파일 없이 재생성하는 KD 비교\n\n"
              "누락된 체크포인트와 초기 가중치를 재생성한다. 기존 B-0 원본과 동일한 CUB 분할을 사용한다. "
              "현재 CUDA GPU를 기록하고 Student-only, B0, B30, B50, B70도 다시 학습하므로 원본 결과와 섞지 않는다. "
-             "Tiny는 공개 timm DINOv3 LVD1689M tensor를 원래 DINOv3 구조로 변환한다."),
+             "Tiny는 공개 timm DINOv3 LVD1689M tensor를 원래 DINOv3 구조로 변환한다.\n\n" + sharing),
         cell("code", 'PROJECT_ROOT = "/content/drive/MyDrive/CUB_KD_Reproduction"\n'
              'DATA_ROOT = "/content/CUB_200_2011"\n'
              'RUN_NAME = "cub_pruning_tiny_followup_reproduced_v1"\n'
@@ -202,7 +211,8 @@ else:
         cell("markdown", "## 입력 준비와 검증\n\n"
              "공개 CUB 아카이브, 접근 가능한 B-0 원본, 고정한 Tiny 배포본을 받아 checksum을 검사한다. "
              "파일은 별도 inputs 폴더에 보관한다. 세 Student 초기 상태는 한 번 생성해 모든 Teacher 조건에 공유한다."),
-        cell("code", 'from cub_followup.assets import prepare_assets\n'
+        cell("code", 'from ondevice_drive_access import preflight\n'
+             'from cub_followup.assets import prepare_assets\n'
              'prepare_assets(PROJECT_ROOT)\n'
              'import subprocess\n'
              'command = [sys.executable, "-u", "-m", "cub_followup.reproduce", '
@@ -214,6 +224,7 @@ else:
              "75%에서 95%까지 모두 탐색하고 필요하면 97.5%, 99%를 추가한다. "
              "추가 seed를 validation으로 고른 뒤 Test를 평가한다. 체크포인트는 epoch마다 Drive에 저장한다."),
         cell("code", '''if START_TRAINING:
+    preflight(Path(PROJECT_ROOT) / RUN_NAME)
     if STOP_AFTER_EPOCH not in (1, None):
         raise ValueError("STOP_AFTER_EPOCH는 1 또는 None이어야 합니다.")
     run_command = command + (["--short"] if STOP_AFTER_EPOCH == 1 else [])
@@ -248,6 +259,7 @@ def build(destination, scaffold=None):
              for path in sorted(ROOT.rglob("*")) if path.is_file() and path.suffix in (".py", ".json", ".md")
              and "__pycache__" not in path.parts}
     files["cub_followup/frozen.zip"] = (ROOT.parent / "cub_taylor_kd/runtime/KD_OFFICIAL_FOLLOWUP_v1.zip").read_bytes()
+    files["ondevice_drive_access.py"] = (ROOT.parent / "drive_access.py").read_bytes()
     manifest = {"schema": "cub.followup.package.v1", "sha256": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}}
     files["PACKAGE_MANIFEST.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
     runtime = destination / "cub_followup_runtime.zip"
