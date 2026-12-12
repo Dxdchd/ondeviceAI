@@ -1,4 +1,4 @@
-"""네 Colab 노트북과 검증 가능한 업로드 ZIP을 생성한다."""
+"""세 Colab 노트북과 검증 가능한 업로드 ZIP을 생성한다."""
 
 import argparse
 import ast
@@ -193,62 +193,6 @@ else:
                                 "language_info": {"name": "python"}, "colab": {"provenance": []}, "accelerator": "GPU"}
         destination.write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
         output.append(destination)
-    destination = REPO / "notebooks/cub_reproduction_autorun_colab.ipynb"
-    reproduction_setup = setup[:setup.index("from cub_followup.experiment import Experiment")]
-    reproduction_setup += 'print("재생성 runtime 검증 완료")\n'
-    repro_cells = [
-        cell("markdown", "# 원본 파일 없이 재생성하는 KD 비교\n\n"
-             "누락된 체크포인트와 초기 가중치를 재생성한다. 기존 B-0 원본과 동일한 CUB 분할을 사용한다. "
-             "현재 CUDA GPU를 기록하고 Student-only, B0, B30, B50, B70도 다시 학습하므로 원본 결과와 섞지 않는다. "
-             "Tiny는 공개 timm DINOv3 LVD1689M tensor를 원래 DINOv3 구조로 변환한다.\n\n" + sharing),
-        cell("code", 'PROJECT_ROOT = "/content/drive/MyDrive/CUB_KD_Reproduction"\n'
-             'DATA_ROOT = "/content/CUB_200_2011"\n'
-             'RUN_NAME = "cub_pruning_tiny_followup_reproduced_v1"\n'
-             'RUNTIME_ZIP = "/content/cub_followup_runtime.zip"\n'
-             'START_TRAINING = False\nSTOP_AFTER_EPOCH = 1'),
-        cell("code", 'from google.colab import drive, auth\ndrive.mount("/content/drive")\nauth.authenticate_user()'),
-        cell("code", reproduction_setup),
-        cell("markdown", "## 입력 준비와 검증\n\n"
-             "공개 CUB 아카이브, 접근 가능한 B-0 원본, 고정한 Tiny 배포본을 받아 checksum을 검사한다. "
-             "파일은 별도 inputs 폴더에 보관한다. 세 Student 초기 상태는 한 번 생성해 모든 Teacher 조건에 공유한다."),
-        cell("code", 'from ondevice_drive_access import preflight\n'
-             'from cub_followup.assets import prepare_assets\n'
-             'prepare_assets(PROJECT_ROOT)\n'
-             'import subprocess\n'
-             'command = [sys.executable, "-u", "-m", "cub_followup.reproduce", '
-             '"--project-root", PROJECT_ROOT, "--data-root", DATA_ROOT, "--run-name", RUN_NAME]\n'
-             'subprocess.run(command + ["--preflight-only"], cwd=package_parent, check=True)'),
-        cell("markdown", "## 학습과 최종 분석\n\n"
-             "START_TRAINING=True, STOP_AFTER_EPOCH=1은 B-0 KD의 첫 epoch만 실행한다. "
-             "확인 후 STOP_AFTER_EPOCH=None으로 설정하면 저장 지점부터 전체 실험을 수행한다. "
-             "75%에서 95%까지 모두 탐색하고 필요하면 97.5%, 99%를 추가한다. "
-             "추가 seed를 validation으로 고른 뒤 Test를 평가한다. 체크포인트는 epoch마다 Drive에 저장한다."),
-        cell("code", '''if START_TRAINING:
-    preflight(Path(PROJECT_ROOT) / RUN_NAME)
-    if STOP_AFTER_EPOCH not in (1, None):
-        raise ValueError("STOP_AFTER_EPOCH는 1 또는 None이어야 합니다.")
-    run_command = command + (["--short"] if STOP_AFTER_EPOCH == 1 else [])
-    log_path = Path(PROJECT_ROOT) / RUN_NAME / "console.log"
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    with log_path.open("a", buffering=1) as log:
-        with subprocess.Popen(run_command, cwd=package_parent, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
-            for line in process.stdout:
-                print(line, end="", flush=True)
-                log.write(line)
-            if process.wait():
-                raise RuntimeError("학습이 중단됐습니다. console.log의 마지막 오류를 확인하세요.")
-else:
-    print("입력 검증 완료. 아직 학습하지 않았습니다.")'''),
-        cell("markdown", "최종 결과는 RUN_NAME/evaluation/REPORT.md와 CSV, figures에 생성된다. "
-             "완료되지 않은 조건의 정확도는 생성하지 않는다. 원본 실험과의 차이는 EXPERIMENT.json에 기록한다.")]
-    for i, value in enumerate(repro_cells):
-        value["id"] = f"reproduction-{i:02d}"
-        if value["cell_type"] == "code":
-            ast.parse("".join(value["source"]))
-    destination.write_text(json.dumps({"nbformat": 4, "nbformat_minor": 5,
-        "metadata": notebook["metadata"], "cells": repro_cells}, ensure_ascii=False, indent=2) + "\n")
-    output.append(destination)
     return output
 
 

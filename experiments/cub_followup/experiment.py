@@ -291,8 +291,6 @@ class Experiment:
                 "plan": plan, "students": records, "teachers": teacher_records,
                 "source_reference_id": identity(self.ref), "selection_basis": "validation_only",
                 "test_previously_exposed": True, "independent_holdout_claim": False}
-        if getattr(self, "reconstructed", False):
-            lock["reconstruction"] = read_json(self.output / "EXPERIMENT.json")["changes"]
         lock["selection_id"] = identity(lock)
         immutable_json(self.output / "FINAL_SELECTION.json", lock)
         return {"selection_id": lock["selection_id"], "student_jobs": len(records), "state": "frozen_test_not_run"}

@@ -4,7 +4,7 @@
 
 ## 업로드와 실행
 
-저장소 루트에서 `python -m experiments.cub_followup.build_package --output outputs/colab_followup_team`을 실행한다. 생성된 `cub_followup_upload.zip`에는 기존 자료를 사용하는 노트북 세 개, 재생성 노트북 한 개, `cub_followup_runtime.zip`, 이 안내문과 `checksums.json`이 들어 있다. 같은 빌드의 노트북과 ZIP을 함께 사용한다. 모델 가중치와 원본 이미지는 포함하지 않는다.
+저장소 루트에서 `python -m experiments.cub_followup.build_package --output outputs/colab_followup_team`을 실행한다. 생성된 `cub_followup_upload.zip`에는 Teacher 가지치기 연장, Tiny 학습, KD 비교용 노트북 세 개와 `cub_followup_runtime.zip`, 이 안내문, `checksums.json`이 들어 있다. 같은 빌드의 노트북과 ZIP을 함께 사용한다. 모델 가중치와 원본 이미지는 포함하지 않는다.
 
 Colab 보안 비밀 `ONDEVICE_TEAM_EMAILS`에 본인을 포함한 전원의 Google 계정을 쉼표로 구분해 등록한다. 입력 검사 후 각자의 `PROJECT_ROOT / RUN_NAME` 결과 폴더를 팀원 전원에게 공유한다. 학습을 시작할 때 권한이 확인되지 않으면 중단한다. `auto`는 기존 Teacher와 Student 원본의 다운로드 가능 여부도 조회한다. 실험 종료 후 실제 공유할 파일도 [Drive 권한 검사](../../GIT_UPLOAD_GUIDE.md#drive-권한-검사)를 거친다.
 
@@ -97,14 +97,3 @@ python -m experiments.cub_followup.build_package
 테스트는 CPU의 작은 모델로 중단과 재개 일치, 동결된 기존 KD 학습 루프와 동일한 update, 마지막 작은 누적 그룹, Taylor 제거와 복원, 실제 구조의 파라미터 수, 탐색 규칙과 metric 계산을 확인한다. 이 검증을 실제 L4 실행이나 추가 실험 완료로 해석하지 않는다. runtime ZIP은 코드와 메타데이터만 포함한다. 실제 모델 forward, GPU 메모리와 소요 시간은 Colab에서 첫 epoch를 실행해 확인한다.
 
 원본 동결 runtime ZIP과 그 안의 DINOv3 라이선스는 변경하지 않는다. 추가 실행 코드에는 별도 code ID를 부여한다. 기존 노트북과 결과 파일도 덮어쓰지 않는다.
-# 원본 파일에 접근할 수 없는 경우
-
-`cub_reproduction_autorun_colab.ipynb`는 누락된 원본을 재생성하는 별도 실행 경로다. 앞의 세 노트북은 원본 조건을 엄격하게 검사하는 경로로 유지한다.
-
-- 원본 B-0는 SHA-256으로 검증한다. CUB는 공식 Caltech 아카이브의 MD5와 기존 분할을 검증한다.
-- Tiny는 [timm의 DINOv3 LVD1689M 배포본](https://huggingface.co/timm/convnext_tiny.dinov3_lvd1689m)을 고정 revision과 SHA-256으로 받는다. 이름만 변환해 원래 DINOv3 모듈에 strict 로드한다. 원본 .pth와 바이트가 같다는 주장은 하지 않는다.
-- B-70 LAST 대신 B-0부터 Taylor iterative 가지치기를 재실행한다. 0부터 30%는 7.5%포인트씩, 이후 95%는 5%포인트씩 제거하고 매 단계 5 epoch 회복한다. 97.5%, 99% 확장 규칙은 유지한다.
-- Student 초기 가중치를 seed별로 재생성하고 모든 Teacher 조건에서 공유한다. 원래 tensor digest와 일치 여부를 기록한다.
-- 현재 CUDA GPU를 고정 기록한다. 배치, 유효 배치, optimizer, 학습률, epoch, KD loss는 유지한다.
-- Student-only, B0, B30, B50, B70도 재학습한다. 기존 정확도를 새 실험 평균에 섞지 않는다.
-- 재생성 비교는 새로운 실행 폴더에서 시작한다. 코드나 GPU가 달라진 상태로 이어 학습하지 않는다.

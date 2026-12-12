@@ -177,9 +177,9 @@ def evaluate(experiment):
         write_csv(output / "predictions" / f"{name}.csv", rows)
         return metrics
 
-    reconstructed = bool(lock.get("reconstruction"))
-    teacher_names = (["B0"] if reconstructed else [condition(p) for p in OLD_GRID]) + sorted(lock["teachers"],
-                         key=lambda name: float(name[1:]) if name != "Tiny" else float("inf"))
+    original_names = [condition(p) for p in OLD_GRID]
+    teacher_names = original_names + sorted(
+        lock["teachers"], key=lambda name: float(name[1:]) if name != "Tiny" else float("inf"))
     for name in teacher_names:
         model, payload, ref = exp.teacher(name)
         sizes[name] = model_size(model, payload.get("layout"))
@@ -188,7 +188,7 @@ def evaluate(experiment):
         logits, labels = predict_cached(model, "teacher_" + name, "val", ref["sha256"], 8)
         teacher_logits[name] = logits
         val = record_diagnostics("teacher_" + name, logits, labels)
-        if not reconstructed and name in [condition(p) for p in OLD_GRID]:
+        if name in original_names:
             old = historical["teacher_test"][name[1:]]
             metrics = {"accuracy_pct": old["accuracy_pct"], "hard_accuracy_pct": old["hard_accuracy_pct"],
                        "ce": old["loss"], "num_samples": old["num_samples"], "source": "verified_historical_test"}
@@ -289,7 +289,7 @@ def make_figures(output, teachers, students, summary, exp):
     ax.set(xlabel="Teacher parameters (millions)", ylabel="Student test accuracy (%)")
     ax.grid(alpha=.2); ax.legend(fontsize=8, ncol=2)
     fig.tight_layout(); fig.savefig(figures / "size_accuracy.png", dpi=180); plt.close(fig)
-    histories = {} if getattr(exp, "reconstructed", False) else read_json(ROOT / "reference/historical_histories.json")
+    histories = read_json(ROOT / "reference/historical_histories.json")
     for key, rows in histories.items():
         fig, ax = plt.subplots(figsize=(7, 4))
         ax.plot([r["epoch"] for r in rows], [100*r["train_accuracy"] for r in rows], label="train")
@@ -357,10 +357,4 @@ def write_report(output, lock, teachers, summary, events, diagnostic_rows, figur
     text += ["![가지치기 정확도](figures/pruning_accuracy.png)", "",
              "![Teacher 크기와 학생 정확도](figures/size_accuracy.png)", "",
              "학습 곡선은 figures/history_*.png에 저장했다. 기존 Test 결과는 원본 기록을 재사용했고 새 조건만 Test 추론했다."]
-    if lock.get("reconstruction"):
-        text[-1] = "학습 곡선은 figures/history_*.png에 저장했다. 이 표의 모든 Student는 재학습하고 Test를 새로 평가했다."
-        text += ["", "## 원본 실험과 달라진 조건", "",
-                 "원본 B70 LAST와 Student 초기 파일에 접근할 수 없어 별도로 재생성했다. "
-                 "기존 결과와 평균하거나 원본을 정확히 재현했다고 주장하지 않는다.", "",
-                 "```json", __import__("json").dumps(lock["reconstruction"], ensure_ascii=False, indent=2), "```"]
     (output / "REPORT.md").write_text("\n".join(text) + "\n", encoding="utf8")
