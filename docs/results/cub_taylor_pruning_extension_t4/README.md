@@ -35,4 +35,4 @@ Colab에서 L4 사용이 불가능하여 Tesla T4를 사용하였습니다. 라�
 
 - 실행 노트북: `notebooks/CUB_B70_T4_teacher_only.ipynb`
 - 실험 결과: `docs/results/cub_taylor_pruning_extension_t4/`
-- 체크포인트: [Google Drive](https://drive.google.com/drive/folders/1Q59yKJ_4ezDXUv6xeOzM9CsddE7cURx7?usp=sharing)
+- 체크포인트: [Google Drive](https://drive.google.com/drive/folders/18insBhXq_jgHK6yiPMFGXQBT1Uh_X4G1?usp=sharing)
