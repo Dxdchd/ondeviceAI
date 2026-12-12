@@ -9,6 +9,16 @@
 | [teacher_B30_50_70_Taylor_CE_KL_from_B0_colab.ipynb](../../notebooks/teacher_B30_50_70_Taylor_CE_KL_from_B0_colab.ipynb) | B-0에서 누적 30%, 50%, 70%까지 Taylor 가지치기와 CE+KL 회복 학습을 수행한다. |
 | [kd_Taylor_CE_KL_from_B0_colab.ipynb](../../notebooks/kd_Taylor_CE_KL_from_B0_colab.ipynb) | B-0/B-30/B-50/B-70 Teacher로 MobileNetV3-Large를 각각 세 seed 학습한다. |
 
+### B0-recovered 대조군
+
+| 파일 | 역할 |
+|---|---|
+| [teacher_B0_recovered_CE_KL_colab.ipynb](../../notebooks/teacher_B0_recovered_CE_KL_colab.ipynb) | B-0에서 채널 제거 없이 B30/50/70과 같은 80 epoch CE+KL 회복 학습을 수행하고 Test를 평가한다. |
+| [kd_B0_recovered_colab.ipynb](../../notebooks/kd_B0_recovered_colab.ipynb) | B0-recovered Teacher로 기존 KD와 같은 Student를 seed 42/43/44에서 학습한다. |
+| [teacher_logits_export_colab.ipynb](../../notebooks/teacher_logits_export_colab.ipynb) | B0, B30, B50, B70, B0-recovered의 train/val/test logit을 eval 전처리로 저장한다. |
+
+`b0_recovered.py`는 동결 Teacher kernel을 그대로 호출하고 recipe의 목표 폭만 원래 폭으로 둔다. 경계 12개의 optimizer와 scaler 재생성, 학습률 일정, seed, 데이터 stream, best 선택은 원본과 같다. Drive 폴더에 매 epoch 체크포인트를 저장하므로 런타임이 끊겨도 `RESUME=True`로 이어간다. `b0_recovered_kd.py`는 KD runtime의 Native `train.fit`을 같은 cfg와 Student 초기화로 호출한다. CPU 검사는 `python -m experiments.cub_taylor_kd.smoke_b0_recovered`와 같은 명령에 `kd` 인수를 붙인 실행으로 한다.
+
 두 노트북은 각각 전용 Colab Python 커널에서 사용한다. 같은 커널에 Teacher와 KD의 `lightio` 모듈을 섞으면 중단한다. 공유 사본은 출력과 실행 번호를 비웠고 `START_TRAINING=False`, `AUTO_RELEASE=False`다. 기본 상태에서 학습을 시작하지 않는다.
 
 ## 저장소에서 실행하는 순서
