@@ -1,0 +1,38 @@
+{
+  "seed_44.pt": {
+    "name": "seed_44.pt",
+    "url": "https://drive.google.com/file/d/1SXmwanR7ujyQViS8CIcJocEs9aECh_Me/view?usp=drivesdk",
+    "size": 18036111,
+    "sha256": "36682f48dcb2fa93a60ae189b398cf7d928250395c4503584ebb0a00a33f8e32"
+  },
+  "seed_43.pt": {
+    "name": "seed_43.pt",
+    "url": "https://drive.google.com/file/d/11ssVb7ldZwzWMuLvvv9-BY9nj-6rjUmm/view?usp=drivesdk",
+    "size": 18036111,
+    "sha256": "732bb827652f4ba76f5be51d4ae1fda859d93cc39b43f0bff05f41d8a5951e57"
+  },
+  "seed_42.pt": {
+    "name": "seed_42.pt",
+    "url": "https://drive.google.com/file/d/1rt3dSr_fZIKNISIKMlNBWpgmB-zqp6lR/view?usp=drivesdk",
+    "size": 18036111,
+    "sha256": "1ea27472fbef8818bdd41a77e12f68b3179a559805f30b5ea55a7ac3037de32f"
+  },
+  "CUB_200_2011.tgz": {
+    "name": "CUB_200_2011.tgz",
+    "url": "https://drive.google.com/file/d/1KllOCSFM_5T3ALwnyrqCuATRzPnh7dHI/view?usp=drivesdk",
+    "size": 1150585339,
+    "sha256": "0c685df5597a8b24909f6a7c9db6d11e008733779a671760afef78feb49bf081"
+  },
+  "hard_classes.json": {
+    "name": "hard_classes.json",
+    "url": "https://drive.google.com/file/d/1HDkfuGLs7jNexzmiJHjP98N4qaJrZLjo/view?usp=drivesdk",
+    "size": 866926,
+    "sha256": "affa7bd9a7de6ec5001fb06f37bcb29f5f34956569eb69bf85d3b2fe9aa52d6d"
+  },
+  "splits.json": {
+    "name": "splits.json",
+    "url": "https://drive.google.com/file/d/17oeJ-iBTRUhMPEYY0Q3r_8HEve3wpxtw/view?usp=drivesdk",
+    "size": 1576736,
+    "sha256": "fc9cd9ad4aae86c7d5c9dd0566e9435e41dae9cd9475c6a6363ed3dd104b318f"
+  }
+}

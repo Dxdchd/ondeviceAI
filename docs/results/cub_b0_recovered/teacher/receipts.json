@@ -1,0 +1,435 @@
+{
+  "inputs": {
+    "teacher_complete": {
+      "name": "COMPLETE.json",
+      "url": "https://drive.google.com/file/d/17aLgMDbMr0ldRA4A6PFROsMoytVhND1T/view?usp=drivesdk",
+      "size": 556365,
+      "sha256": "af35fcbdcf7a052c34aaee16124642b8072910a1225e781c76a454ed22104b93"
+    },
+    "B0_source": {
+      "name": "B0_SOURCE.json",
+      "url": "https://drive.google.com/file/d/1YMyCaLz1adr6sxXPdVzc_Xn4rI0Sn6yH/view?usp=drivesdk",
+      "size": 151925,
+      "sha256": "365d13b49b27c41ff96d0ad6b147fa6e98d79496eb32c4927203dbc60a3ef8a0"
+    },
+    "hard_set": {
+      "name": "HARD_SET.json",
+      "url": "https://drive.google.com/file/d/1JuJaKe1w0rmZ_Hsy17M7PAkL6HBuwQQe/view?usp=drivesdk",
+      "size": 360408,
+      "sha256": "d04ba9dbc99ace335f36c4b5d9a05d50b16ace20e2f8da63b03e2e599a79389b"
+    },
+    "teacher_test_table": {
+      "name": "teacher_metrics.csv",
+      "url": "https://drive.google.com/file/d/1L9R0Ppr6GEHpqRo8IzHi2TIx8Hs9loA2/view?usp=drivesdk",
+      "size": 1077,
+      "sha256": "d0f1e8249ecc95ea19b4ed50ab7da3c12af499a3e9b1342dac1d397cbc4bb774"
+    },
+    "logit_manifest": {
+      "name": "MANIFEST.json",
+      "url": "https://drive.google.com/file/d/1GWvsb_EdcACZOpu3BPpH5JvCTpJsXf1F/view?usp=drivesdk",
+      "size": 2962,
+      "sha256": "b7715222189f892981b73210ddb7fae09756d31ddf680f5aefd157cf2cd23f44"
+    },
+    "logits_input_B0": {
+      "name": "best.pth",
+      "url": "https://drive.google.com/file/d/1xwR2mviCdrSYJ-n2eZuFbd14reVcXuiq/view?usp=drivesdk",
+      "size": 351205675,
+      "sha256": "3ceffe27b7d41a711937961e117a28d95b2d5611be4dc473969155b78620f207"
+    },
+    "logits_input_B30": {
+      "name": "best.pth",
+      "url": "https://drive.google.com/file/d/1Hizod2MtXyPIyfRkP8qYJS4hog0dvUAr/view?usp=drivesdk",
+      "size": 250928399,
+      "sha256": "80a3476dc3c5147661b0c3b3db3e5688bb6fcc1d12ea5c2b8cebb4228a249f86"
+    },
+    "logits_input_B50": {
+      "name": "best.pth",
+      "url": "https://drive.google.com/file/d/1_5_32L6pbWTzUzhtOdUTIf6S4Pem3ssn/view?usp=drivesdk",
+      "size": 183759503,
+      "sha256": "a8a9051383c54425570ab1da915cc1071781072dfe492d1504dd914175534fae"
+    },
+    "logits_input_B70": {
+      "name": "best.pth",
+      "url": "https://drive.google.com/file/d/1SdUEhHKKTgeArDFVEOQ6xD-FrnFFKQRm/view?usp=drivesdk",
+      "size": 116732687,
+      "sha256": "74370145b428e1f601d579cf19a2d48030ae5843971289d7e780c1a95522a9d0"
+    },
+    "logits_input_B0rec": {
+      "name": "best.pth",
+      "url": "https://drive.google.com/file/d/1nAbaD8W3wq6ze7qcT1yDzRfx23BXGevl/view?usp=drivesdk",
+      "size": 351517647,
+      "sha256": "12c37140a90c91660519a884308fb6e5b8d7624b60de16192f04881f539f9841"
+    }
+  },
+  "segments": {
+    "B0rec40": {
+      "config": {
+        "name": "config.json",
+        "url": "https://drive.google.com/file/d/1hjlhuzyEAq600L4nQELw9faNf37-00Rb/view?usp=drivesdk",
+        "size": 152545,
+        "sha256": "bae5afa3f386e0411cd3dcfbf9f4be61f0a2cdb1372bd24dd5f19fefa9daabfb"
+      },
+      "COMPLETE": {
+        "name": "COMPLETE.json",
+        "url": "https://drive.google.com/file/d/1C22iSuXJICB_OXak7pyOFmnNNgGqsjLa/view?usp=drivesdk",
+        "size": 7624,
+        "sha256": "bb883406e68bc12264d6e280dd1be73f1c3a2f86e65f4a22bb3091bf340bbf0d"
+      },
+      "RUN_RESULT": {
+        "name": "RUN_RESULT.json",
+        "url": "https://drive.google.com/file/d/1zVbnOOq-cXPHR1juMfJi8qhz2bYcJrWf/view?usp=drivesdk",
+        "size": 14638,
+        "sha256": "b378294b671cafac0d2d2a8c2354968573e177e29f59e8e1f905a86c6451f736"
+      },
+      "history": {
+        "name": "history.json",
+        "url": "https://drive.google.com/file/d/17T8gMSR3CMS3kBPtKcns2k-sEXYbC_fu/view?usp=drivesdk",
+        "size": 81638,
+        "sha256": "49a1718887fabfa451629f07f5d5ea5e8da2a03ef70227ac0d87f2dd9e17ea2c"
+      },
+      "OPERATIONAL_CONTRACT": {
+        "name": "OPERATIONAL_CONTRACT.json",
+        "url": "https://drive.google.com/file/d/1Rus2_8Vl__0yMdosPfVxTg0hqlF5975_/view?usp=drivesdk",
+        "size": 2194,
+        "sha256": "bfd095343df78c8ccba734a89dffd03dd17e3741b40bceb4befbc8bc00ae7aa0"
+      },
+      "test_predictions": {
+        "name": "teacher_B0rec40.csv",
+        "url": "https://drive.google.com/file/d/1yXHub9P84e5m3BIMtHfcoz1w__P35exr/view?usp=drivesdk",
+        "size": 218867,
+        "sha256": "c35e6e89b98c7bc113194bb46e274850abcb83cc3412fa01c472893136b5d4f8"
+      },
+      "best": {
+        "name": "best.pth",
+        "url": "https://drive.google.com/file/d/1Ai0_LIKehvYAO-U1Cyaq3qVusplwxUwW/view?usp=drivesdk",
+        "size": 351517647,
+        "sha256": "b24f2ada6ed4bd4f281e671330b6a56eaeedc76528942b1907d6b4b898c1ef37"
+      },
+      "last": {
+        "name": "last_teacher.pt",
+        "url": "https://drive.google.com/file/d/1icY5boN8XmppyK97X-CjxEEQhN00WtqW/view?usp=drivesdk",
+        "size": 351410703,
+        "sha256": "586b5ca007e7db9d374d7e5b5050b91f7198d1ba4a8957986e7e93b3d452f450"
+      },
+      "recipe": {
+        "arm": "IT",
+        "budget": 40,
+        "calibration_per_class": 2,
+        "calibration_seed": 20261027,
+        "channel_removal_percent": 0,
+        "code_id": "81aefa8e76aa6e245c427745c532d0545ebd072d14669da21e0a057cdcde5a7d",
+        "dataset": "cub200",
+        "fixture": false,
+        "importance_method": "none",
+        "kd_weight": 0.5,
+        "protocol_id": "18fb47ba80693c4dfc2588cb5da6e12fb7216496349c30af06cea977b5408903",
+        "seed": 20261013,
+        "source_id": "6bb138c501ee55b5a18b32d88c9102a1027fe3ef7b2e400e5f415ade8a8db8f2",
+        "start_percent": 0,
+        "stream_offset": 0,
+        "tail_arm": "TAYLOR_CEKL_TO30",
+        "target_percent": 30,
+        "temperature": 4.0
+      },
+      "model_digest": "1be0d7e38da81f10894d91a41bd0d365db41a9332f2a8d2ba27bc03b75baa127",
+      "resume": {
+        "name": "resume_remote_1.pt",
+        "url": "https://drive.google.com/file/d/1Wh6-609ChBSEPCJv-oVcH8MCxnfubk4Z/view?usp=drivesdk",
+        "size": 1053950517,
+        "sha256": "69a6cb13f8d0c649a8ac580968b142ecd20fe2a1c414ba3afe7bbeac0eeaaa4b"
+      },
+      "selected": {
+        "name": "selected_teacher.pt",
+        "url": "https://drive.google.com/file/d/1yIlhcIOlL2XaIK0nvv7wSa5DiPJQB3uS/view?usp=drivesdk",
+        "size": 351415503,
+        "sha256": "80df5bc84d5c75fef1bf9838347b15be2693eec0c69b551a23936bc3f362e3f4"
+      },
+      "state": "complete",
+      "completed_epochs": 40,
+      "remote_durable_epoch": 40,
+      "contract_id": "0369d3a4aeffef08c383f954fd35f6f68a7734d723c81b360d5ab3a1b718c891",
+      "operational_id": "ac89a0b900cc74b7f13698c4370ebe3ea9f98ba64b1a6a51a2ec7c0cc6378686",
+      "selected_cumulative_updates": 2587,
+      "last_cumulative_updates": 2962,
+      "selected_epoch": 35
+    },
+    "B0rec60": {
+      "config": {
+        "name": "config.json",
+        "url": "https://drive.google.com/file/d/1kLszOPJEWCiblAW-lkBfPXnKNtMHEu4N/view?usp=drivesdk",
+        "size": 152547,
+        "sha256": "41253d83f165975ff6ea724037c018546a62fb2ed56d8f24dc3d33ad8e6d32bd"
+      },
+      "COMPLETE": {
+        "name": "COMPLETE.json",
+        "url": "https://drive.google.com/file/d/1QXPS_wdVoMXTWu9bSiPIGmk6SayFMtS3/view?usp=drivesdk",
+        "size": 7622,
+        "sha256": "93be21b828c0073e6d71781611939fa2e9a4a00a504bc8fb9700d84b03d2cd94"
+      },
+      "RUN_RESULT": {
+        "name": "RUN_RESULT.json",
+        "url": "https://drive.google.com/file/d/1ToJAmlE-tqphxVl4CFe-udEm4JBe6O4G/view?usp=drivesdk",
+        "size": 14597,
+        "sha256": "80e1701c7d090056aa08a7b691a72d5b857199fc95ed15ac5ec16939279088bd"
+      },
+      "history": {
+        "name": "history.json",
+        "url": "https://drive.google.com/file/d/106mMdIqMLfNj1lpkklKsbCIrgiEpO_jn/view?usp=drivesdk",
+        "size": 40857,
+        "sha256": "fa5f0ba14cb3087a3e4c593012968f62930bb92c3bb56a824c74642b39bee370"
+      },
+      "OPERATIONAL_CONTRACT": {
+        "name": "OPERATIONAL_CONTRACT.json",
+        "url": "https://drive.google.com/file/d/1IV3SFI8vUL6DaWelfu8h5ooljBej7m4N/view?usp=drivesdk",
+        "size": 2137,
+        "sha256": "d4a60b3ac6b24363987cd5a5415eeef648fb0eaea4379fee21890c729738dcb8"
+      },
+      "test_predictions": {
+        "name": "teacher_B0rec60.csv",
+        "url": "https://drive.google.com/file/d/1-QhV5ETjqJfZS4EBmCIhmNnmGQZyULsm/view?usp=drivesdk",
+        "size": 218842,
+        "sha256": "7a1f6eac02d32ff112f7561dc6a5b378af750d0358603c259d49c896b0db749c"
+      },
+      "best": {
+        "name": "best.pth",
+        "url": "https://drive.google.com/file/d/1CNn3mRbU6OeccX7lBDNzk-bkiUmNWmz6/view?usp=drivesdk",
+        "size": 351517647,
+        "sha256": "53975e4485cdf05cc5c1ab9af650080eac57f21296d896cea509630bc03f9e80"
+      },
+      "last": {
+        "name": "last_teacher.pt",
+        "url": "https://drive.google.com/file/d/17h96Pz5CDt5PwdNF6RcxagHPIvrxLF6P/view?usp=drivesdk",
+        "size": 351410703,
+        "sha256": "1cff9cda75c5edf151aa53681c39cbc851e3feb8ac57d40b8f1d0a52df54ea07"
+      },
+      "recipe": {
+        "arm": "IT",
+        "budget": 20,
+        "calibration_per_class": 2,
+        "calibration_seed": 20261027,
+        "channel_removal_percent": 0,
+        "code_id": "81aefa8e76aa6e245c427745c532d0545ebd072d14669da21e0a057cdcde5a7d",
+        "dataset": "cub200",
+        "fixture": false,
+        "importance_method": "none",
+        "kd_weight": 0.5,
+        "protocol_id": "18fb47ba80693c4dfc2588cb5da6e12fb7216496349c30af06cea977b5408903",
+        "seed": 20261013,
+        "source_id": "dc6a906ef32755e3d0f36ac3b23244435d3643750100c95d48b420100af627df",
+        "start_percent": 30,
+        "stream_offset": 40,
+        "tail_arm": "TAYLOR_CEKL_TO50",
+        "target_percent": 50,
+        "temperature": 4.0
+      },
+      "model_digest": "a0e4c8df245b33a805733405219d7c808e8d6ed88e8c6266ca98d0ee0ec74a80",
+      "resume": {
+        "name": "resume_remote_2.pt",
+        "url": "https://drive.google.com/file/d/1rsz0NeNLEtkR5IXRnfHNasTSN_mp4nqs/view?usp=drivesdk",
+        "size": 1053931637,
+        "sha256": "ed0a84e0f10eedd56b8323d28bd7a70375f6ee9f4ac917d910c95e8ea1bc4e67"
+      },
+      "selected": {
+        "name": "selected_teacher.pt",
+        "url": "https://drive.google.com/file/d/1sTq36XSUl9L1Kvv3YUJ45CkNTBVXnDiS/view?usp=drivesdk",
+        "size": 351415503,
+        "sha256": "cca23619d46872b903950ee2a88989f3cf0c4d7cd9db4254c29f5c4140ba85e7"
+      },
+      "state": "complete",
+      "completed_epochs": 20,
+      "remote_durable_epoch": 20,
+      "contract_id": "714dc993af982cda8aaf189acf278ab95ce9d22835ae8c64b36c29d0d8aa1a0f",
+      "operational_id": "615900e6de001d0c0e9a29a90981c3c205c14222df3348c68af1a236bea7087a",
+      "selected_cumulative_updates": 4356,
+      "last_cumulative_updates": 4430,
+      "selected_epoch": 59
+    },
+    "B0rec80": {
+      "config": {
+        "name": "config.json",
+        "url": "https://drive.google.com/file/d/1TLUk8UE3fnfeguaZ1Lbzotbq2LaQqhV4/view?usp=drivesdk",
+        "size": 152547,
+        "sha256": "6b7ee48cd4432dc14abd763cc1315a0732a4a902d3755df04bbf7ac5895692a9"
+      },
+      "COMPLETE": {
+        "name": "COMPLETE.json",
+        "url": "https://drive.google.com/file/d/1OsAAiuGBWGaxPudLocnQcn-fvapikc_1/view?usp=drivesdk",
+        "size": 7648,
+        "sha256": "49a4dfa545d6cc5ae5ea5ca82c4ac8b7ad0e58138b24f670804946e9fe84c816"
+      },
+      "RUN_RESULT": {
+        "name": "RUN_RESULT.json",
+        "url": "https://drive.google.com/file/d/1snitKXUwT-b3XkI6Lsw0gJa9UcsC4fxc/view?usp=drivesdk",
+        "size": 14578,
+        "sha256": "b71e43643690165c99f25f0dea472f2cca647d99a3a27fcd0f670e0b91f81f40"
+      },
+      "history": {
+        "name": "history.json",
+        "url": "https://drive.google.com/file/d/172I4fsfQsdgitDnkI7atSHwMS5tIkbr0/view?usp=drivesdk",
+        "size": 40773,
+        "sha256": "cdaba146e6a092a79fdc036f289a001b229c777ab1b4391a8693b98f62bd63b2"
+      },
+      "OPERATIONAL_CONTRACT": {
+        "name": "OPERATIONAL_CONTRACT.json",
+        "url": "https://drive.google.com/file/d/1GEjnYGf607pdnwQFU_DvZUS1GoRoDn3u/view?usp=drivesdk",
+        "size": 2137,
+        "sha256": "01f385686df4baa22238626e0655b5a3d6c6ec039bf258d830a5e6bf9a440563"
+      },
+      "test_predictions": {
+        "name": "teacher_B0rec.csv",
+        "url": "https://drive.google.com/file/d/1ad60ue2RPMpr1Ti3_WmgEuOSLp3g68Dk/view?usp=drivesdk",
+        "size": 218817,
+        "sha256": "bb5687c599b5dfbd3c4fe6d39ebb961795531c31a39927306464d598bb3b4cac"
+      },
+      "best": {
+        "name": "best.pth",
+        "url": "https://drive.google.com/file/d/1nAbaD8W3wq6ze7qcT1yDzRfx23BXGevl/view?usp=drivesdk",
+        "size": 351517647,
+        "sha256": "12c37140a90c91660519a884308fb6e5b8d7624b60de16192f04881f539f9841"
+      },
+      "last": {
+        "name": "last_teacher.pt",
+        "url": "https://drive.google.com/file/d/1qluPnAZqRHX14RdXvJSqZK37qgL63GdP/view?usp=drivesdk",
+        "size": 351410703,
+        "sha256": "8fb51f6955a3510cfeaba355a47bb6037891a61e51ba3828b80659bada5d491d"
+      },
+      "recipe": {
+        "arm": "IT",
+        "budget": 20,
+        "calibration_per_class": 2,
+        "calibration_seed": 20261027,
+        "channel_removal_percent": 0,
+        "code_id": "81aefa8e76aa6e245c427745c532d0545ebd072d14669da21e0a057cdcde5a7d",
+        "dataset": "cub200",
+        "fixture": false,
+        "importance_method": "none",
+        "kd_weight": 0.5,
+        "protocol_id": "18fb47ba80693c4dfc2588cb5da6e12fb7216496349c30af06cea977b5408903",
+        "seed": 20261013,
+        "source_id": "c807f767780d999d3b0b969e048e415f447ee75c40abe7e141cd8d2e394c92c9",
+        "start_percent": 50,
+        "stream_offset": 60,
+        "tail_arm": "TAYLOR_CEKL_TO70",
+        "target_percent": 70,
+        "temperature": 4.0
+      },
+      "model_digest": "0fd8c80dfabc8ea989cc57bfecec99325156e884dd84de6c8883b1672818fd8f",
+      "resume": {
+        "name": "resume_remote_2.pt",
+        "url": "https://drive.google.com/file/d/1oaZcaV5pzCowLHh4gt_NtpejXew0sbOm/view?usp=drivesdk",
+        "size": 1053931573,
+        "sha256": "1a14ae39b5d7cca582f69de4279db5880c4895b243a76a6040a3c855edefbf5b"
+      },
+      "selected": {
+        "name": "selected_teacher.pt",
+        "url": "https://drive.google.com/file/d/1w5G3kyEq53TjMGx_iXCfq_Ep1D8eKGz2/view?usp=drivesdk",
+        "size": 351415503,
+        "sha256": "a9f156be704d0f797b55e697c1881449a1abbfab1538ebb498948e182e53e447"
+      },
+      "state": "complete",
+      "completed_epochs": 20,
+      "remote_durable_epoch": 20,
+      "contract_id": "b59ee41782a5dcd80bcbd9ced6b896c1670b8c56e83a5831f141e496cdce90aa",
+      "operational_id": "afc9574e50372fe04a2ddcf74b363033175e583cd2f85625eabf54463e363107",
+      "selected_cumulative_updates": 5678,
+      "last_cumulative_updates": 5901,
+      "selected_epoch": 77
+    }
+  },
+  "source_B0": {
+    "sha256": "3ceffe27b7d41a711937961e117a28d95b2d5611be4dc473969155b78620f207",
+    "correct": 1001,
+    "samples": 1200,
+    "ce": 0.7330471684479227,
+    "reference_correct": 1000,
+    "reference_ce": 0.7331,
+    "accepted_by_original_run": true,
+    "exception_ce_atol": 1e-07,
+    "hard_ids_and_selection_order_verified": true
+  },
+  "hard_class_ids": [
+    0,
+    2,
+    8,
+    21,
+    22,
+    24,
+    26,
+    28,
+    29,
+    36,
+    39,
+    42,
+    48,
+    58,
+    59,
+    61,
+    63,
+    64,
+    65,
+    70,
+    71,
+    101,
+    102,
+    104,
+    106,
+    114,
+    118,
+    122,
+    123,
+    127,
+    135,
+    136,
+    140,
+    142,
+    143,
+    144,
+    145,
+    146,
+    166,
+    173
+  ],
+  "hard_selection_order": [
+    63,
+    58,
+    123,
+    26,
+    122,
+    65,
+    8,
+    59,
+    143,
+    70,
+    140,
+    29,
+    24,
+    104,
+    39,
+    0,
+    2,
+    101,
+    106,
+    71,
+    22,
+    21,
+    42,
+    136,
+    61,
+    28,
+    173,
+    144,
+    114,
+    36,
+    166,
+    142,
+    64,
+    146,
+    102,
+    127,
+    145,
+    118,
+    135,
+    48
+  ],
+  "split_id": "1292a6044619289af8f27b729d6fa20e7afbe8f6a382c359638c14d6caba28c9"
+}

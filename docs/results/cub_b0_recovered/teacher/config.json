@@ -1,0 +1,79 @@
+{
+  "dataset": "CUB-200-2011",
+  "split_id": "1292a6044619289af8f27b729d6fa20e7afbe8f6a382c359638c14d6caba28c9",
+  "model_spec": {
+    "architecture": "dinov3_convnext",
+    "depths": [
+      3,
+      3,
+      27,
+      3
+    ],
+    "dims": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "kind": "teacher",
+    "num_classes": 200,
+    "schema_version": 1,
+    "teacher_size": "base",
+    "test_fixture": false,
+    "upstream_commit": "6876159a11b4df116f30f667f8c9888617df0751"
+  },
+  "parameters": 87771464,
+  "frozen_code_id": "81aefa8e76aa6e245c427745c532d0545ebd072d14669da21e0a057cdcde5a7d",
+  "protocol_id": "18fb47ba80693c4dfc2588cb5da6e12fb7216496349c30af06cea977b5408903",
+  "seed": 20261013,
+  "source_B0_sha256": "3ceffe27b7d41a711937961e117a28d95b2d5611be4dc473969155b78620f207",
+  "source_checkpoint_epoch": 10,
+  "runtime": {
+    "device_type": "cuda",
+    "amp_enabled": true,
+    "python_major_minor": [
+      3,
+      13
+    ],
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "Pillow": "11.3.0"
+    },
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA L4"
+  },
+  "observed_python": "3.13.18",
+  "batch_size": 16,
+  "effective_batch_size": 64,
+  "evaluation_batch_size": 8,
+  "input_profile": "team_cub_shared851a48b_pad224_v1",
+  "channel_removal_percent": 0,
+  "importance_method": "none",
+  "epochs": [
+    40,
+    20,
+    20
+  ],
+  "stages_per_segment": 4,
+  "stage_lengths_epochs": [
+    10,
+    5,
+    5
+  ],
+  "optimizer": "AdamW",
+  "weight_decay": 0.05,
+  "backbone_base_lr": 1e-05,
+  "head_base_lr": 0.0001,
+  "warmup_epochs_per_stage": 2,
+  "schedule": "stage-local warmup times cosine",
+  "optimizer_and_scaler": "reset each stage",
+  "recovery_loss": "CE + 0.5 * T^2 * KL(frozen B0 || recovered)",
+  "temperature": 4,
+  "frozen_B0": "FP32, eval, no_grad",
+  "transition": "last",
+  "selection": "last quarter of each segment, validation accuracy descending, CE ascending, epoch ascending",
+  "hard40_selection": "original B0 validation",
+  "hard40_order_and_labels": "receipts.json"
+}

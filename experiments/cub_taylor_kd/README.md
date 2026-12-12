@@ -19,9 +19,9 @@
 
 `b0_recovered.py`는 동결 Teacher kernel을 그대로 호출하고 recipe의 목표 폭만 원래 폭으로 둔다. 경계 12개의 optimizer와 scaler 재생성, 학습률 일정, seed, 데이터 stream, best 선택은 원본과 같다. Drive 폴더에 매 epoch 체크포인트를 저장하므로 런타임이 끊겨도 `RESUME=True`로 이어간다. `b0_recovered_kd.py`는 KD runtime의 Native `train.fit`을 같은 cfg와 Student 초기화로 호출한다. CPU 검사는 `python -m experiments.cub_taylor_kd.smoke_b0_recovered`와 같은 명령에 `kd` 인수를 붙인 실행으로 한다.
 
-두 노트북은 각각 전용 Colab Python 커널에서 사용한다. 같은 커널에 Teacher와 KD의 `lightio` 모듈을 섞으면 중단한다. 공유 사본은 출력과 실행 번호를 비웠고 `START_TRAINING=False`, `AUTO_RELEASE=False`다. 기본 상태에서 학습을 시작하지 않는다.
+[B0-recovered 재현 절차와 결과](../../docs/results/cub_b0_recovered/README.md)에 GPU, 입력 경로, 허용 조건과 체크섬을 정리했다. 세 노트북은 각각 새 Colab L4 세션에서 실행한다. Teacher와 KD의 `lightio` 모듈이 한 커널에 섞이면 중단한다. 배포본은 출력과 실행 번호를 비웠고 `STRICT_RUNTIME=True`다. 학습과 추출은 기본적으로 꺼져 있다. 저장된 회복 Teacher가 있으면 KD는 2번 노트북만 사용한다.
 
-## 저장소에서 실행하는 순서
+## 기존 Taylor 가지치기와 KD 실행 순서
 
 1. 이 자료를 올린 브랜치를 Colab의 `/content/ondeviceAI`에 clone한다. 브랜치명은 실제 게시한 이름을 사용한다. 노트북만 GitHub에서 여는 동작은 저장소 파일을 clone하지 않는다.
 2. 옵션 셀의 `REPO_ROOT`와 `DRIVE_PROJECT_ROOT`를 확인한다. 기본 Drive root는 `/content/drive/MyDrive/온디바이스AI`다. 필요한 원본 CUB 데이터와 기존 모델을 읽을 수 있는 Google 계정을 사용한다.

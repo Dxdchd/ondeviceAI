@@ -129,18 +129,71 @@ def completed(backend, recipe, operational_id):
     return result
 
 
-def prepare_colab(package, *, inputs, data_root=None, expected_b0_sha, strict_runtime=True,
-                  work_root='/content/cub_b0_recovered'):
-    """extend_runner와 같은 순서로 runtime, 데이터, B-0, Hard40을 준비한다.
+def prepare_baseline(service, sets, cfg, cache, expected_sha, pin, data, *, allow_known_1001):
+    """동결 ZIP의 B0 로더와 평가기를 쓰고 두 허용 조건을 명시적으로 판정한다."""
+    import torch
+    from phaseb.native import module
+    from lightio.eval_policy import EVALUATION_BATCH_SIZE, evaluation_native
+    from lightio.github_source import load_b0
+    from followup_iterative_v2.surgery import dense_layout
+    from .recovered_checks import validation_decision
 
-    strict_runtime=False는 고정 runtime(L4, torch 버전 등)과 다른 GPU에서 실행할 때만 쓰며,
-    불일치 내용을 돌려주어 기록하게 한다. B-0 Validation 1000/1200과 CE 검사는 항상 수행한다.
-    """
+    models, native_io, engine, metrics = (module('cub200', n) for n in ('models', 'io', 'data', 'metrics'))
+    val = sets['val']
+    root = engine.resolve_dataset_root('cub200', val.root)
+    classes = [line.split(maxsplit=1)[1] for line in (root / 'classes.txt').read_text().splitlines()
+               if line.strip()]
+    dense, evidence = load_b0(service, cache, models, native_io, classes, expected_sha)
+    state = {k: v.detach().cpu().clone() for k, v in dense.state_dict().items()}
+
+    def factory():
+        model = models.build_from_spec(evidence['model_spec'])
+        model.load_state_dict(state, strict=True)
+        return model
+
+    dense = dense.to('cuda').eval()
+    evaluator = evaluation_native(module('cub200', 'train'))
+    with torch.inference_mode(), torch.autocast('cuda', enabled=False):
+        logits, labels, ids = evaluator.predict(dense, val, 8, cfg['num_workers'], 'cuda')
+    pairs = list(zip(ids, labels.tolist(), strict=True))
+    if (pairs != [(r['image_id'], r['label']) for r in val.records]
+            or data['split_id'] != pin['split_id'] or not data['exact_native_manifest_parity']
+            or logits.shape != (1200, 200) or not torch.isfinite(logits).all()):
+        raise ValueError('B0 Validation의 ID, 라벨, split 또는 로짓이 다르다.')
+    stats = metrics.classification_metrics(logits, labels, 200)
+    hard = metrics.select_hard_classes(logits, labels, classes, 40, teacher_checkpoint=evidence['sha256'])
+    validation_decision(
+        correct=int((logits.argmax(1) == labels).sum()), loss=stats['loss'], pairs=pairs,
+        hard=hard, source=evidence, split_id=data['split_id'], batch=EVALUATION_BATCH_SIZE,
+        fp32_eval=(not dense.training and logits.dtype == torch.float32
+                   and all(p.dtype == torch.float32 for p in dense.parameters())),
+        allow_known_1001=allow_known_1001, audit_path=cache / 'B0_VALIDATION.json')
+    legacy = json.loads(Path(pin['hard_set']['path']).read_bytes())
+    if identity(legacy) != pin['hard_set']['identity']:
+        raise ValueError('기존 보조 Hard 집합의 식별자가 다르다.')
+    hard.update(schema='github_B0_Hard40.v1', baseline_sha256=evidence['sha256'],
+                old_dense_Hard_comparison='Different primary Hard set: do not directly compare old Hard numbers',
+                legacy_auxiliary_class_ids=legacy['class_ids'], legacy_Hard_identity=pin['hard_set']['identity'])
+    evidence.update(validation=stats, validation_ID_identity=identity(ids), hard_identity=identity(hard),
+                    evaluation_batch_size=EVALUATION_BATCH_SIZE, training_batch_size=cfg['batch_size'],
+                    effective_training_batch=cfg['effective_batch_size'],
+                    validation_logits_identity=native_io.model_state_identity({'logits': logits}),
+                    source_recipe_is_not_recovery_recipe=True)
+    payload = dict(model_state=state, model_digest=native_io.model_state_identity(state), layout=dense_layout(dense))
+    source = dict(position='GitHub_B0_dense', file_id=evidence['file_id'],
+                  reference={k: evidence[k] for k in ('sha256', 'bytes', 'provider_metadata')},
+                  source_model_digest=payload['model_digest'], historical_exact_resume=False)
+    return payload, source, factory, evidence, hard
+
+
+def prepare_colab(package, *, inputs, data_root=None, expected_b0_sha, strict_runtime=True,
+                  work_root='/content/cub_b0_recovered', allow_known_1001=False):
+    """동결된 모델과 데이터 검사를 거친 뒤 B0의 Validation 결과를 확인한다."""
     import google.auth
     from googleapiclient.discovery import build as drive_api
     from lightio.contracts import verify_delivery
     from lightio.eval_policy import EVALUATION_BATCH_SIZE, evaluation_native
-    from lightio.github_source import prepare_baseline
+    from .recovered_checks import SPLIT_ID
     from lightio.identity import read, sha
     from lightio.readiness import ensure_data
     from lightio.runtime_bootstrap import cub_runtime_bindings
@@ -154,21 +207,23 @@ def prepare_colab(package, *, inputs, data_root=None, expected_b0_sha, strict_ru
     observed = current_runtime()
     mismatch = {k: (pin['baseline_execution_runtime'][k], observed[k])
                 for k in observed if observed[k] != pin['baseline_execution_runtime'].get(k)}
-    if strict_runtime:
-        validate_runtime(pin['baseline_execution_runtime'], observed)
+    if strict_runtime is not True or pin['split_id'] != SPLIT_ID:
+        raise ValueError('B0 회복은 고정 L4 환경과 CUB split을 요구한다.')
+    validate_runtime(pin['baseline_execution_runtime'], observed)
     native_io = module('cub200', 'io')
     native_train = evaluation_native(module('cub200', 'train'))
     credentials, _ = google.auth.default()
     service = drive_api('drive', 'v3', credentials=credentials, cache_discovery=False)
     sets, data = ensure_data(inputs, Path(work_root) / 'data', data_root)
     payload, source, factory, b0, hard = prepare_baseline(
-        service, package, sets, cfg, Path(work_root) / 'source', expected_b0_sha)
+        service, sets, cfg, Path(work_root) / 'source', expected_b0_sha, pin, data,
+        allow_known_1001=allow_known_1001)
     models = module('cub200', 'models')
     return {'cfg': cfg, 'sets': sets, 'data': data, 'native_io': native_io, 'native_train': native_train,
             'b0_payload': payload, 'b0_source': source, 'b0_evidence': b0, 'hard': hard,
             'b0_factory': factory, 'build': lambda: models.build_from_spec(b0['model_spec']),
             'protocol_id': sha(package / 'assets/GITHUB_B0_CONDITIONS.json'), 'code_id': code['code_id'],
-            'runtime_mismatch': mismatch, 'pin': pin, 'root': ROOT, 'service': service}
+            'runtime_mismatch': mismatch, 'runtime': observed, 'pin': pin, 'root': ROOT, 'service': service}
 
 
 def run_sequence(*, build, b0_payload, b0_source, b0_evidence, teacher, hard, cfg, sets,
