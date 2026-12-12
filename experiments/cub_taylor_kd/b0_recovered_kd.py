@@ -30,12 +30,9 @@ def native_setup(strict_runtime=True):
     observed = current_training_runtime()
     mismatch = {k: (pin['baseline_execution_runtime'][k], observed[k])
                 for k in observed if observed[k] != pin['baseline_execution_runtime'].get(k)}
-    if strict_runtime:
-        validate_runtime_match(pin['baseline_execution_runtime'], observed)
-    else:
-        # followup_common의 데이터와 초기화 함수도 같은 검사를 호출하므로 사용자가 끈 경우에만 함께 건너뛴다.
-        import b1kd.runtime
-        b1kd.runtime.validate_runtime_match = lambda expected, actual: None
+    if strict_runtime is not True:
+        raise ValueError('B0 회복 KD에는 고정 L4 환경이 필요하다.')
+    validate_runtime_match(pin['baseline_execution_runtime'], observed)
     keys = ('student_epochs', 'batch_size', 'effective_batch_size', 'temperature', 'kd_alpha',
             'student_lr', 'student_weight_decay')
     if tuple(cfg[k] for k in keys) != FROZEN_STUDENT:
@@ -73,6 +70,8 @@ def validation_best(history):
 def train_seed(*, seed, teacher, teacher_ref, cfg, pin, module, sets, code_id, drive_root,
                strict_runtime=True, stop_after_epoch=None, device='cuda'):
     """한 seed를 60 epoch 학습하고 완료 여부와 선택 epoch를 돌려준다."""
+    if strict_runtime is not True or seed not in SEEDS:
+        raise ValueError('고정 runtime과 지정 seed만 사용한다.')
     from lightio.followup_common import native_saved
     from lightio.identity import read
     native_io, train = module('cub200', 'io'), module('cub200', 'train')
@@ -88,14 +87,8 @@ def train_seed(*, seed, teacher, teacher_ref, cfg, pin, module, sets, code_id, d
         raise ValueError('KD Teacher가 바뀌었다.')
     if len(rows) != 60:
         return {'seed': seed, 'state': 'paused', 'completed_epochs': len(rows)}
-    if strict_runtime:
-        from phaseb.pipeline import verify_training_complete
-        best = verify_training_complete(work, 60, contract, spec)
-    else:
-        # 고정 runtime과 다른 GPU에서는 runtime 비교를 빼고 완료와 Validation 선택만 확인한다.
-        best = native_io.checkpoint_read(work / 'best.pt')
-        if read(work / 'status.json')['state'] != 'complete' or best['epoch'] != validation_best(rows)['epoch'] - 1:
-            raise ValueError('Student 완료 또는 Validation best 선택이 다르다.')
+    from phaseb.pipeline import verify_training_complete
+    best = verify_training_complete(work, 60, contract, spec)
     return {'seed': seed, 'state': 'complete', 'selected_epoch_1based': best['epoch'] + 1,
             'best_path': str(work / 'best.pt'), 'contract': contract}
 

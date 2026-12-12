@@ -1,0 +1,85 @@
+{
+  "condition": "KD_B0rec",
+  "split_id": "1292a6044619289af8f27b729d6fa20e7afbe8f6a382c359638c14d6caba28c9",
+  "code_id": "872e1a3560df5dce08a03efdf0932763299545a61921f95418a3b2a6ef9545af",
+  "teacher": {
+    "name": "B0rec",
+    "file": "B0_recovered_CE_KL_from_B0/epochs_61_80/best.pth",
+    "sha256": "12c37140a90c91660519a884308fb6e5b8d7624b60de16192f04881f539f9841",
+    "model_digest": "0fd8c80dfabc8ea989cc57bfecec99325156e884dd84de6c8883b1672818fd8f",
+    "contract_id": "b59ee41782a5dcd80bcbd9ced6b896c1670b8c56e83a5831f141e496cdce90aa"
+  },
+  "config": {
+    "schema_version": 1,
+    "experiment_id": "team_cub_shared851a48b_pad224_native_v1",
+    "pruning_applied": false,
+    "datasets": [
+      "cub200"
+    ],
+    "teacher_sizes": [
+      "tiny",
+      "small",
+      "base"
+    ],
+    "teacher_seed": 20261013,
+    "student_seeds": [
+      42,
+      43,
+      44
+    ],
+    "split_seed": 42,
+    "cub_validation_per_class": 6,
+    "hard_class_fraction": 0.2,
+    "image_size": 224,
+    "eval_resize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "training_crop_scale": [
+      0.6,
+      1.0
+    ],
+    "batch_size": 16,
+    "effective_batch_size": 64,
+    "num_workers": 2,
+    "amp": true,
+    "head_epochs": 5,
+    "teacher_finetune_epochs": 40,
+    "student_epochs": 60,
+    "warmup_epochs": 5,
+    "teacher_backbone_lr": 5e-05,
+    "teacher_head_lr": 0.0005,
+    "teacher_weight_decay": 0.05,
+    "student_lr": 0.0003,
+    "student_weight_decay": 0.0001,
+    "temperature": 4.0,
+    "kd_alpha": 0.5,
+    "student_architecture": "mobilenet_v3_large",
+    "student_weights": "IMAGENET1K_V2",
+    "teacher_source_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+    "overall_margin_pp": 1.0,
+    "hard_margin_pp": 2.0,
+    "checkpoint_selection": "validation_overall_accuracy",
+    "data_profile": "team_cub_shared851a48b_pad224_v1",
+    "team_source_commit": "851a48b7d7399a96c31d89d73d9b5cb98dd92b76",
+    "team_shared_split_sha256": {
+      "train_ids.txt": "539eedcc691bd889e59106d8f9b167b4481f2b5461413148920a4018407024f9",
+      "validation_ids.txt": "45e0b821855a851c3d17d0b5d1c85ee854e388aeb0971a6a68e176798504780d",
+      "test_ids.txt": "de2dd4ab1b483bdce28c72d2290243ced14a4f3181b23426c76e82c42ebfcfe5"
+    },
+    "dataset": "cub200",
+    "num_classes": 200
+  },
+  "optimizer": "AdamW",
+  "schedule": "warmup times cosine",
+  "evaluation_batch_size": 16,
+  "selection": "validation accuracy descending, CE ascending, epoch ascending",
+  "loss": "0.5 * CE + 0.5 * T^2 * KL(teacher || student)"
+}

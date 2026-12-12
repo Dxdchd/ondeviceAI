@@ -25,24 +25,42 @@ def destination(root, relative):
     return path
 
 
-def download(service, record, root):
+def _check_remote(record, metadata, allow_version_change):
+    if (metadata.get('id') != record['file_id'] or metadata.get('trashed') is not False
+            or int(metadata.get('size', -1)) != record['bytes'] or not metadata.get('version')):
+        raise ValueError('Drive 원본의 ID, 상태 또는 크기가 완료 기록과 다릅니다.')
+    checksum = metadata.get('sha256Checksum')
+    if (allow_version_change or checksum) and checksum != record['sha256']:
+        raise ValueError('Drive 원본의 SHA-256이 없거나 완료 기록과 다릅니다.')
+    expected = record.get('provider_version_at_completion')
+    if expected and metadata['version'] != expected:
+        if not allow_version_change:
+            raise ValueError('Drive 원본의 version이 완료 기록과 다릅니다.')
+        print(record['key'], 'Drive version', expected, '->', metadata['version'], 'ID/size/SHA256 matched')
+
+
+def download(service, record, root, *, allow_version_change=False):
     from googleapiclient.http import MediaIoBaseDownload
 
     target = destination(root, record['destination'])
-    if target.exists():
-        if target.is_file() and target.stat().st_size == record['bytes'] and file_sha256(target) == record['sha256']:
+    fields = 'id,size,sha256Checksum,version,trashed'
+
+    def metadata():
+        return service.files().get(fileId=record['file_id'], fields=fields).execute(num_retries=3)
+
+    # 기존 호출자는 검증된 로컬 파일을 오프라인에서도 재사용한다.
+    # 로짓 추출은 캐시를 사용하더라도 원격 ID, 크기, SHA와 버전 안정성을 확인한다.
+    cached = target.exists()
+    if not cached or allow_version_change:
+        before = metadata()
+        _check_remote(record, before, allow_version_change)
+    if cached:
+        if (target.is_file() and target.stat().st_size == record['bytes']
+                and file_sha256(target) == record['sha256']
+                and (not allow_version_change or metadata() == before)):
             print('VERIFIED_EXISTING', record['key'], target)
             return
         raise FileExistsError('기존 파일을 보존합니다. 내용을 확인하세요: ' + str(target))
-    fields = 'id,size,sha256Checksum,version,trashed'
-    before = service.files().get(fileId=record['file_id'], fields=fields).execute()
-    if before.get('trashed') or int(before['size']) != record['bytes']:
-        raise ValueError('Drive 원본의 상태 또는 크기가 완료 기록과 다릅니다.')
-    if before.get('sha256Checksum') and before['sha256Checksum'] != record['sha256']:
-        raise ValueError('Drive 원본의 checksum이 완료 기록과 다릅니다.')
-    expected_version = record.get('provider_version_at_completion')
-    if expected_version and before.get('version') != expected_version:
-        raise ValueError('Drive 원본의 version이 완료 기록과 다릅니다.')
     scratch_root = root / 'codex_ws' / 'runs'
     scratch_root.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix='cub_checkpoint_', dir=scratch_root)) / target.name
@@ -54,7 +72,7 @@ def download(service, record, root):
             _, finished = transfer.next_chunk()
         handle.flush()
         os.fsync(handle.fileno())
-    after = service.files().get(fileId=record['file_id'], fields=fields).execute()
+    after = metadata()
     if after != before or temporary.stat().st_size != record['bytes'] or file_sha256(temporary) != record['sha256']:
         raise ValueError('다운로드 중 원본 변경 또는 checksum 불일치를 확인했습니다. 임시 파일을 보존합니다.')
     target.parent.mkdir(parents=True, exist_ok=True)

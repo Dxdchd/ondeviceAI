@@ -1,0 +1,52 @@
+{
+  "files": {
+    "train_image_ids.npy": "d1e45d7547195354d5e21f21116812127de68db32b936432be2bffc7ba00dbf9",
+    "train_labels.npy": "6fec44ee63717b427f8bdccffbb22bc03b5c5296b92b1881a43a4303130292cd",
+    "val_image_ids.npy": "e7aed961a394210803a669b3fb3cfb5db8e8b1e52494ceaae11fae44a7e63587",
+    "val_labels.npy": "0b7e9ba54a42dffc0ae76d2115ef6c5a0284cfdc8f6678e483e67afd51b6c236",
+    "test_image_ids.npy": "8ea30028afd2ce960360820f3af57b8684fdfe134da90260fa494ffa6835014b",
+    "test_labels.npy": "2b1dc87298932b5e6788e92b70ad9f9483caea1a24240f9ae4c31885a7b76467",
+    "B0_train_logits.npy": "06d0dbb6c56d10ad13f303df74017d7da6a8faab5a0a4f23d233b5eab83a56e2",
+    "B0_val_logits.npy": "8fd1021b9e622f25daa0727e5c136ca0665c812ff7b7713e1f135655c3e9dd2f",
+    "B0_test_logits.npy": "df343bdf083bfd18b97dc0affa26ba1ff1796e39c73d4acf208eb52b9af3b197",
+    "B30_train_logits.npy": "30be180422d938a36c6b69792a462b9864a4e664fd26906b073d21ba83248f24",
+    "B30_val_logits.npy": "6483a88e787ef4b28b02a05dd375d1b129d4dbc1650888f25d33fc204e616a6b",
+    "B30_test_logits.npy": "d1c743c7da057f31ee39e9d33321d7def33817c575dc45e4fd4863e33cd2054c",
+    "B50_train_logits.npy": "e071ca69d816ee7de0b297db9f0ba438227e85ef43157ad1e41cb5b0d12212aa",
+    "B50_val_logits.npy": "d293e5450e5f7cd6f5bf762f25818fc566727e94cfbcb4ecf990fc074eaad001",
+    "B50_test_logits.npy": "2988b0f8de5a4543feba1b3fd261c4eef00ff35541f4727bc602b228afcc3a5d",
+    "B70_train_logits.npy": "efe32f8758d2eb9e67c736c990bd1586d37052b117234ec95b7a81c0b1381346",
+    "B70_val_logits.npy": "993879e1f4d81a01b8114c105cc50c3b6dd26daefa3346ba5b505fcb25e256cd",
+    "B70_test_logits.npy": "4d6b3fe466b0b2d0efd92cc71a5fd1271c23f28fec4cc38d0dc2b6d9d0af106f",
+    "B0rec_train_logits.npy": "7d13d30cc5966f0b4d6a53a10a00d3ac5389ea7126eef08139007734acea22fa",
+    "B0rec_val_logits.npy": "da15b8c33ca68aba1b6376e129926f2039f2c112473eb746c9a2f170ac93302b",
+    "B0rec_test_logits.npy": "45e090c2c04ae6d046e1a40eedffefba3c972ba4cbf469379e47f118098aa5f8"
+  },
+  "teachers": {
+    "B0": {
+      "sha256": "3ceffe27b7d41a711937961e117a28d95b2d5611be4dc473969155b78620f207",
+      "parameters": 87771464,
+      "evaluation": "FP32 eval, batch 8, eval preprocessing for all splits"
+    },
+    "B30": {
+      "sha256": "80a3476dc3c5147661b0c3b3db3e5688bb6fcc1d12ea5c2b8cebb4228a249f86",
+      "parameters": 62640062,
+      "evaluation": "FP32 eval, batch 8, eval preprocessing for all splits"
+    },
+    "B50": {
+      "sha256": "a8a9051383c54425570ab1da915cc1071781072dfe492d1504dd914175534fae",
+      "parameters": 45857864,
+      "evaluation": "FP32 eval, batch 8, eval preprocessing for all splits"
+    },
+    "B70": {
+      "sha256": "74370145b428e1f601d579cf19a2d48030ae5843971289d7e780c1a95522a9d0",
+      "parameters": 29111798,
+      "evaluation": "FP32 eval, batch 8, eval preprocessing for all splits"
+    },
+    "B0rec": {
+      "sha256": "12c37140a90c91660519a884308fb6e5b8d7624b60de16192f04881f539f9841",
+      "parameters": 87771464,
+      "evaluation": "FP32 eval, batch 8, eval preprocessing for all splits"
+    }
+  }
+}
