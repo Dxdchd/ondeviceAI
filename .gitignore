@@ -11,6 +11,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.playwright-cli/
 
 # Large local data and model artifacts
 data/*
