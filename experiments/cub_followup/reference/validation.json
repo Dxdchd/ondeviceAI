@@ -1,0 +1,1002 @@
+{
+  "schema": "cub.followup.reference.v1",
+  "source_teacher_sequence": "3243d033e97b5c4f1db2406c68a74a429cdb2f178533bff97ec37380128f383d",
+  "source_student_sequence": "559859281ccce8a7708246a455b860c93e06644e003934e6b9f757ecf1dd9872",
+  "teachers": {
+    "B0": {
+      "file_id": "1xwR2mviCdrSYJ-n2eZuFbd14reVcXuiq",
+      "sha256": "3ceffe27b7d41a711937961e117a28d95b2d5611be4dc473969155b78620f207",
+      "bytes": 351205675
+    },
+    "B30": {
+      "bytes": 250826447,
+      "file": "selected_teacher.pt",
+      "file_id": "1vLMR0zTSbFP51YgDDstgVefPvBVk0BiA",
+      "fixture": false,
+      "provider_quota_bytes": "250826447",
+      "provider_sha256": "71c4dac6cbba50608c024e0709b7849a570d17283f78e2c075f79272eeb79bac",
+      "provider_version": "1",
+      "remote_verification": "provider_SHA256_and_size",
+      "sha256": "71c4dac6cbba50608c024e0709b7849a570d17283f78e2c075f79272eeb79bac"
+    },
+    "B50": {
+      "bytes": 183657551,
+      "file": "selected_teacher.pt",
+      "file_id": "1P3_LA1VwkitzHmxRZPrlo36E9LjlR0Y9",
+      "fixture": false,
+      "provider_quota_bytes": "183657551",
+      "provider_sha256": "5027c5e08e945ed3d38c33826dc2b5190fdefe371d8e25b3fa012e43d557c7ae",
+      "provider_version": "1",
+      "remote_verification": "provider_SHA256_and_size",
+      "sha256": "5027c5e08e945ed3d38c33826dc2b5190fdefe371d8e25b3fa012e43d557c7ae"
+    },
+    "B70": {
+      "bytes": 116630735,
+      "file": "selected_teacher.pt",
+      "file_id": "1Q3xb2mfJbtNZXnZM6aLFoFP-diaQjjlY",
+      "fixture": false,
+      "provider_quota_bytes": "116630735",
+      "provider_sha256": "1cbbce981b80a78dd1a6636902693763973f2137850d58aa9e3ccb48b3560bf8",
+      "provider_version": "1",
+      "remote_verification": "provider_SHA256_and_size",
+      "sha256": "1cbbce981b80a78dd1a6636902693763973f2137850d58aa9e3ccb48b3560bf8"
+    },
+    "B70_LAST": {
+      "bytes": 116625743,
+      "file": "last_teacher.pt",
+      "file_id": "1BUffhLodixuEVeKlEMq0Rp1P-V5HoM25",
+      "fixture": false,
+      "provider_quota_bytes": "116625743",
+      "provider_sha256": "8cf66927056b4f9f7cf1011e27ad87f327827022783eb233c6ea609b097bdc55",
+      "provider_version": "1",
+      "remote_verification": "provider_SHA256_and_size",
+      "sha256": "8cf66927056b4f9f7cf1011e27ad87f327827022783eb233c6ea609b097bdc55"
+    }
+  },
+  "students": {
+    "B30": {
+      "42": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "103ZfZBs4DjJtf3QGDCeirdUNpKWZpQ28",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "8a3e1095eae4588c9ca70b40f6774258ac9c14b01f6b49c8eafee60c27f15e4a",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "8a3e1095eae4588c9ca70b40f6774258ac9c14b01f6b49c8eafee60c27f15e4a"
+        },
+        "validation": {
+          "accuracy_pct": 72.16666666666667,
+          "loss": 1.1856310489986777
+        },
+        "epoch": 55,
+        "model_digest": "7c198f4f25d5ab67b758047ee70f9ac40e2d49e07e4f853ddbe195a6effc4693",
+        "contract_id": "325f7ffa6f3e128006866ff489b346c1e210138bb6aae1485d282e225e579a26"
+      },
+      "43": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1aQx3VIXO39MlqjIWl3B3Kuq-3RYE4NQ8",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "c348694b65ed747f7198fa567c25ebf08686da1b1ac0850d1b5e074c1e522491",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "c348694b65ed747f7198fa567c25ebf08686da1b1ac0850d1b5e074c1e522491"
+        },
+        "validation": {
+          "accuracy_pct": 72.91666666666667,
+          "loss": 1.140172504331462
+        },
+        "epoch": 32,
+        "model_digest": "4883b63105cc80aafb27a12d1659de9f98f6f340a6fbc6c5faabca4f5609bf28",
+        "contract_id": "ba1251e8fed046e5e2e3678539b318b3b59119ac1adb95385d653276211a2b25"
+      },
+      "44": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1neZMKsq8H-LwyDFSXvxdW9Xx5ewuurD1",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "1f71beedcbab45ca832d865bd18721719c445a5c63cf6a6c09664d2dd1b54144",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "1f71beedcbab45ca832d865bd18721719c445a5c63cf6a6c09664d2dd1b54144"
+        },
+        "validation": {
+          "accuracy_pct": 73.5,
+          "loss": 1.1545393291711847
+        },
+        "epoch": 36,
+        "model_digest": "ac6856f623e8126d69e3c199c1cbbe86cda5fc2694d5dd215327065bc912e769",
+        "contract_id": "c53d65add71b46c3931cc78ee6b9b792792376f690f76411b174b804f5f86238"
+      }
+    },
+    "B50": {
+      "42": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1PJsokmOfZQsS-0T7-b-vR9uUhj4sGSLV",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "fb1e7846a99033215831c71e677674b190b5c475960af11375699d55107059b6",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "fb1e7846a99033215831c71e677674b190b5c475960af11375699d55107059b6"
+        },
+        "validation": {
+          "accuracy_pct": 72.41666666666667,
+          "loss": 1.1772540562975586
+        },
+        "epoch": 50,
+        "model_digest": "1acbccc96907cb97a9c2ce27300a574f5b98beba7de35a24caab0db0f8352136",
+        "contract_id": "da1ffa5084a07e1b3ef2980dbb14cc5fbaea2b8d404d6d89541a4a9e11636151"
+      },
+      "43": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1FNLG4uKBv-irnBV85Kyd9oCAz73vTtUj",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "c1376bca7866c284d5315f8db43358a462de86140871426667c986a763867bd9",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "c1376bca7866c284d5315f8db43358a462de86140871426667c986a763867bd9"
+        },
+        "validation": {
+          "accuracy_pct": 73.66666666666667,
+          "loss": 1.1632716420020839
+        },
+        "epoch": 43,
+        "model_digest": "85057c72a8e13587dfdd2f386d7447d87deb37e8f4a2b6b2947ce1a85a7f7386",
+        "contract_id": "26304997c11b1a6b5bc7486639995f0a189a956809589050a2d11df949ade5fc"
+      },
+      "44": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1FTE2gKz4nS4HOxyBmOErPAXOA4eh9qjH",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "532995f5b775dea7f044ff4f4db3dbaed99e7c6429387b152de9ffdc988454c6",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "532995f5b775dea7f044ff4f4db3dbaed99e7c6429387b152de9ffdc988454c6"
+        },
+        "validation": {
+          "accuracy_pct": 74.08333333333333,
+          "loss": 1.161141769244633
+        },
+        "epoch": 49,
+        "model_digest": "e3b4b9c1f74c4b1251dd7902a2982b5ac9e63c70e54a9d342b6041eba64cc9b6",
+        "contract_id": "a5f368ff17056598db363137d1404a51671717a6346b73aba2bf1afb27a5e130"
+      }
+    },
+    "B70": {
+      "42": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1ro2tEZP10lM6qTGmmGfOUP_xg2GM3mjr",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "c789fc0b0b02429f9a0b5818caba0da9d3d995d7c320fc2da1d56f48417a7708",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "c789fc0b0b02429f9a0b5818caba0da9d3d995d7c320fc2da1d56f48417a7708"
+        },
+        "validation": {
+          "accuracy_pct": 72.91666666666667,
+          "loss": 1.1714730130409376
+        },
+        "epoch": 40,
+        "model_digest": "54b8402747b132f6d487d6f87727c92d6400173627b50ac21eb0e4ad0bc47a8e",
+        "contract_id": "144b4f5eb1bfda37dd0b8a57bafad10febb8cac744c546f0dcc42299143f685e"
+      },
+      "43": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "15AmFjaFX7a01M-TbZixIOyVjJLQGNz5O",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "c92911b5cf46e9280c63fed7139c6ca833b8a2333a38c8baebe6fa61bf061217",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "c92911b5cf46e9280c63fed7139c6ca833b8a2333a38c8baebe6fa61bf061217"
+        },
+        "validation": {
+          "accuracy_pct": 73.16666666666667,
+          "loss": 1.1632960610484095
+        },
+        "epoch": 40,
+        "model_digest": "3cf09ac1e30d8848196aadfd58861382435598af5291df548d07729371ae71e8",
+        "contract_id": "bf008191fb2944733fb9485c8be4c867af39e446bff9b80e0ce08a05f75bf086"
+      },
+      "44": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1DUyOrXJFngF9yX13Edt3wKTOnR6sKeWE",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "4fa2e5e4c361986f1ce0f95fe67a5c1d17cb1e082a4ac5ec8ea8c1ae994ea200",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "4fa2e5e4c361986f1ce0f95fe67a5c1d17cb1e082a4ac5ec8ea8c1ae994ea200"
+        },
+        "validation": {
+          "accuracy_pct": 73.5,
+          "loss": 1.1209666421357902
+        },
+        "epoch": 56,
+        "model_digest": "a8753ba49d09d227be44f0608c8b943582450a00774c532eabc587a8ddc67b97",
+        "contract_id": "39356dc4f324e013c2dd0af4363e4520448879798bd1375544a89ed8b9f2a8bd"
+      }
+    },
+    "B0": {
+      "42": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1wdih9IaxWHoWQvgigtOcAOqA9K14p9Ga",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "82fcc2d3decae721d66f97f5edfaf18c76f81d4b1a9e6a148323dd5c6dec710c",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "82fcc2d3decae721d66f97f5edfaf18c76f81d4b1a9e6a148323dd5c6dec710c"
+        },
+        "validation": {
+          "accuracy_pct": 72.5,
+          "loss": 1.181645457710617
+        },
+        "epoch": 50,
+        "model_digest": "1c0a1df1a992ee4bf649df73c9eb9777d204dbbbdf6580caa9c7dd02da3f5b76",
+        "contract_id": "6fb1fd08e124086292a29f66a396afe7f0811f8f009c4e44974f06c13c3acaf3"
+      },
+      "43": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1nfuEVUIz5Om0-2ME1-GXs7idzCRVO1W6",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "95549532cd4243fd5f58fc73a9cb6e26c21792597c30f2daa22979548cc1497a",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "95549532cd4243fd5f58fc73a9cb6e26c21792597c30f2daa22979548cc1497a"
+        },
+        "validation": {
+          "accuracy_pct": 72.75,
+          "loss": 1.1448147421432593
+        },
+        "epoch": 29,
+        "model_digest": "80d55087a3f9deeeae103b36af24b91754f85d20102bdff851064df74ce8128d",
+        "contract_id": "4671ac6f6a104e175f5ae62dd6e9951f39b1be73f5f88fd5c7e163a8939ae769"
+      },
+      "44": {
+        "best": {
+          "bytes": 18041807,
+          "file": "best_head_2.pt",
+          "file_id": "1-XwMUIoD8RplxG2ExYALz2li7UOOapdi",
+          "fixture": false,
+          "provider_quota_bytes": "18041807",
+          "provider_sha256": "806ca92315b834b8ea29a47d94072ccf8278e64361b38efa23f455865d21a4b5",
+          "provider_version": "1",
+          "remote_verification": "provider_SHA256_and_size",
+          "sha256": "806ca92315b834b8ea29a47d94072ccf8278e64361b38efa23f455865d21a4b5"
+        },
+        "validation": {
+          "accuracy_pct": 73.66666666666667,
+          "loss": 1.1505579775874597
+        },
+        "epoch": 60,
+        "model_digest": "f79f2575fc2fed516ebcb7279a2543f291004a414113c814085309b26ec4b22c",
+        "contract_id": "a7bbbb498118431519a41a40f2f2847a3c77e9aace27c40cfb26e1a9f33e7a31"
+      }
+    }
+  },
+  "initializations": {
+    "42": {
+      "contract_id": "8bc4e1bee48942b81ea4304eff334d082a9dfa48077ec1f3bed436cd0735a78f",
+      "kind": "initial",
+      "model_digest": "4e1a55fb6dbf097248ae9f76cada284e9bd79813d9a7c5f59be06fda546c5ebf",
+      "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/student_initializations/seed_42.pt",
+      "seed": 42,
+      "sha256": "1ea27472fbef8818bdd41a77e12f68b3179a559805f30b5ea55a7ac3037de32f"
+    },
+    "43": {
+      "contract_id": "bea302a428232aee766e6ccb2e4fc2a5d04f5888fb5f19930a2092997f5e7502",
+      "kind": "initial",
+      "model_digest": "a561243b8f2c7ff1a6aecb00f77684505c3fd30cc51e20863c684f36538d79fd",
+      "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/student_initializations/seed_43.pt",
+      "seed": 43,
+      "sha256": "732bb827652f4ba76f5be51d4ae1fda859d93cc39b43f0bff05f41d8a5951e57"
+    },
+    "44": {
+      "contract_id": "890e42e84301d9286085b5cb2c7adbddd12d348289578b059234270a4247d2a9",
+      "kind": "initial",
+      "model_digest": "bff7363af2d07794932b57c3f375f6e2082a1195fd7d83f8570fa599e3458307",
+      "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/student_initializations/seed_44.pt",
+      "seed": 44,
+      "sha256": "36682f48dcb2fa93a60ae189b398cf7d928250395c4503584ebb0a00a33f8e32"
+    }
+  },
+  "student_spec": {
+    "architecture": "mobilenet_v3_large",
+    "dropout": 0.2,
+    "kind": "student",
+    "num_classes": 200,
+    "schema_version": 1,
+    "test_fixture": false,
+    "width_mult": 1.0
+  },
+  "base_spec": {
+    "architecture": "dinov3_convnext",
+    "depths": [
+      3,
+      3,
+      27,
+      3
+    ],
+    "dims": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "kind": "teacher",
+    "num_classes": 200,
+    "schema_version": 1,
+    "teacher_size": "base",
+    "test_fixture": false,
+    "upstream_commit": "6876159a11b4df116f30f667f8c9888617df0751"
+  },
+  "class_names": [
+    "001.Black_footed_Albatross",
+    "002.Laysan_Albatross",
+    "003.Sooty_Albatross",
+    "004.Groove_billed_Ani",
+    "005.Crested_Auklet",
+    "006.Least_Auklet",
+    "007.Parakeet_Auklet",
+    "008.Rhinoceros_Auklet",
+    "009.Brewer_Blackbird",
+    "010.Red_winged_Blackbird",
+    "011.Rusty_Blackbird",
+    "012.Yellow_headed_Blackbird",
+    "013.Bobolink",
+    "014.Indigo_Bunting",
+    "015.Lazuli_Bunting",
+    "016.Painted_Bunting",
+    "017.Cardinal",
+    "018.Spotted_Catbird",
+    "019.Gray_Catbird",
+    "020.Yellow_breasted_Chat",
+    "021.Eastern_Towhee",
+    "022.Chuck_will_Widow",
+    "023.Brandt_Cormorant",
+    "024.Red_faced_Cormorant",
+    "025.Pelagic_Cormorant",
+    "026.Bronzed_Cowbird",
+    "027.Shiny_Cowbird",
+    "028.Brown_Creeper",
+    "029.American_Crow",
+    "030.Fish_Crow",
+    "031.Black_billed_Cuckoo",
+    "032.Mangrove_Cuckoo",
+    "033.Yellow_billed_Cuckoo",
+    "034.Gray_crowned_Rosy_Finch",
+    "035.Purple_Finch",
+    "036.Northern_Flicker",
+    "037.Acadian_Flycatcher",
+    "038.Great_Crested_Flycatcher",
+    "039.Least_Flycatcher",
+    "040.Olive_sided_Flycatcher",
+    "041.Scissor_tailed_Flycatcher",
+    "042.Vermilion_Flycatcher",
+    "043.Yellow_bellied_Flycatcher",
+    "044.Frigatebird",
+    "045.Northern_Fulmar",
+    "046.Gadwall",
+    "047.American_Goldfinch",
+    "048.European_Goldfinch",
+    "049.Boat_tailed_Grackle",
+    "050.Eared_Grebe",
+    "051.Horned_Grebe",
+    "052.Pied_billed_Grebe",
+    "053.Western_Grebe",
+    "054.Blue_Grosbeak",
+    "055.Evening_Grosbeak",
+    "056.Pine_Grosbeak",
+    "057.Rose_breasted_Grosbeak",
+    "058.Pigeon_Guillemot",
+    "059.California_Gull",
+    "060.Glaucous_winged_Gull",
+    "061.Heermann_Gull",
+    "062.Herring_Gull",
+    "063.Ivory_Gull",
+    "064.Ring_billed_Gull",
+    "065.Slaty_backed_Gull",
+    "066.Western_Gull",
+    "067.Anna_Hummingbird",
+    "068.Ruby_throated_Hummingbird",
+    "069.Rufous_Hummingbird",
+    "070.Green_Violetear",
+    "071.Long_tailed_Jaeger",
+    "072.Pomarine_Jaeger",
+    "073.Blue_Jay",
+    "074.Florida_Jay",
+    "075.Green_Jay",
+    "076.Dark_eyed_Junco",
+    "077.Tropical_Kingbird",
+    "078.Gray_Kingbird",
+    "079.Belted_Kingfisher",
+    "080.Green_Kingfisher",
+    "081.Pied_Kingfisher",
+    "082.Ringed_Kingfisher",
+    "083.White_breasted_Kingfisher",
+    "084.Red_legged_Kittiwake",
+    "085.Horned_Lark",
+    "086.Pacific_Loon",
+    "087.Mallard",
+    "088.Western_Meadowlark",
+    "089.Hooded_Merganser",
+    "090.Red_breasted_Merganser",
+    "091.Mockingbird",
+    "092.Nighthawk",
+    "093.Clark_Nutcracker",
+    "094.White_breasted_Nuthatch",
+    "095.Baltimore_Oriole",
+    "096.Hooded_Oriole",
+    "097.Orchard_Oriole",
+    "098.Scott_Oriole",
+    "099.Ovenbird",
+    "100.Brown_Pelican",
+    "101.White_Pelican",
+    "102.Western_Wood_Pewee",
+    "103.Sayornis",
+    "104.American_Pipit",
+    "105.Whip_poor_Will",
+    "106.Horned_Puffin",
+    "107.Common_Raven",
+    "108.White_necked_Raven",
+    "109.American_Redstart",
+    "110.Geococcyx",
+    "111.Loggerhead_Shrike",
+    "112.Great_Grey_Shrike",
+    "113.Baird_Sparrow",
+    "114.Black_throated_Sparrow",
+    "115.Brewer_Sparrow",
+    "116.Chipping_Sparrow",
+    "117.Clay_colored_Sparrow",
+    "118.House_Sparrow",
+    "119.Field_Sparrow",
+    "120.Fox_Sparrow",
+    "121.Grasshopper_Sparrow",
+    "122.Harris_Sparrow",
+    "123.Henslow_Sparrow",
+    "124.Le_Conte_Sparrow",
+    "125.Lincoln_Sparrow",
+    "126.Nelson_Sharp_tailed_Sparrow",
+    "127.Savannah_Sparrow",
+    "128.Seaside_Sparrow",
+    "129.Song_Sparrow",
+    "130.Tree_Sparrow",
+    "131.Vesper_Sparrow",
+    "132.White_crowned_Sparrow",
+    "133.White_throated_Sparrow",
+    "134.Cape_Glossy_Starling",
+    "135.Bank_Swallow",
+    "136.Barn_Swallow",
+    "137.Cliff_Swallow",
+    "138.Tree_Swallow",
+    "139.Scarlet_Tanager",
+    "140.Summer_Tanager",
+    "141.Artic_Tern",
+    "142.Black_Tern",
+    "143.Caspian_Tern",
+    "144.Common_Tern",
+    "145.Elegant_Tern",
+    "146.Forsters_Tern",
+    "147.Least_Tern",
+    "148.Green_tailed_Towhee",
+    "149.Brown_Thrasher",
+    "150.Sage_Thrasher",
+    "151.Black_capped_Vireo",
+    "152.Blue_headed_Vireo",
+    "153.Philadelphia_Vireo",
+    "154.Red_eyed_Vireo",
+    "155.Warbling_Vireo",
+    "156.White_eyed_Vireo",
+    "157.Yellow_throated_Vireo",
+    "158.Bay_breasted_Warbler",
+    "159.Black_and_white_Warbler",
+    "160.Black_throated_Blue_Warbler",
+    "161.Blue_winged_Warbler",
+    "162.Canada_Warbler",
+    "163.Cape_May_Warbler",
+    "164.Cerulean_Warbler",
+    "165.Chestnut_sided_Warbler",
+    "166.Golden_winged_Warbler",
+    "167.Hooded_Warbler",
+    "168.Kentucky_Warbler",
+    "169.Magnolia_Warbler",
+    "170.Mourning_Warbler",
+    "171.Myrtle_Warbler",
+    "172.Nashville_Warbler",
+    "173.Orange_crowned_Warbler",
+    "174.Palm_Warbler",
+    "175.Pine_Warbler",
+    "176.Prairie_Warbler",
+    "177.Prothonotary_Warbler",
+    "178.Swainson_Warbler",
+    "179.Tennessee_Warbler",
+    "180.Wilson_Warbler",
+    "181.Worm_eating_Warbler",
+    "182.Yellow_Warbler",
+    "183.Northern_Waterthrush",
+    "184.Louisiana_Waterthrush",
+    "185.Bohemian_Waxwing",
+    "186.Cedar_Waxwing",
+    "187.American_Three_toed_Woodpecker",
+    "188.Pileated_Woodpecker",
+    "189.Red_bellied_Woodpecker",
+    "190.Red_cockaded_Woodpecker",
+    "191.Red_headed_Woodpecker",
+    "192.Downy_Woodpecker",
+    "193.Bewick_Wren",
+    "194.Cactus_Wren",
+    "195.Carolina_Wren",
+    "196.House_Wren",
+    "197.Marsh_Wren",
+    "198.Rock_Wren",
+    "199.Winter_Wren",
+    "200.Common_Yellowthroat"
+  ],
+  "hard": {
+    "schema": "github_B0_Hard40.v1",
+    "class_ids": [
+      0,
+      2,
+      8,
+      21,
+      22,
+      24,
+      26,
+      28,
+      29,
+      36,
+      39,
+      42,
+      48,
+      58,
+      59,
+      61,
+      63,
+      64,
+      65,
+      70,
+      71,
+      101,
+      102,
+      104,
+      106,
+      114,
+      118,
+      122,
+      123,
+      127,
+      135,
+      136,
+      140,
+      142,
+      143,
+      144,
+      145,
+      146,
+      166,
+      173
+    ],
+    "class_names": [
+      "001.Black_footed_Albatross",
+      "003.Sooty_Albatross",
+      "009.Brewer_Blackbird",
+      "022.Chuck_will_Widow",
+      "023.Brandt_Cormorant",
+      "025.Pelagic_Cormorant",
+      "027.Shiny_Cowbird",
+      "029.American_Crow",
+      "030.Fish_Crow",
+      "037.Acadian_Flycatcher",
+      "040.Olive_sided_Flycatcher",
+      "043.Yellow_bellied_Flycatcher",
+      "049.Boat_tailed_Grackle",
+      "059.California_Gull",
+      "060.Glaucous_winged_Gull",
+      "062.Herring_Gull",
+      "064.Ring_billed_Gull",
+      "065.Slaty_backed_Gull",
+      "066.Western_Gull",
+      "071.Long_tailed_Jaeger",
+      "072.Pomarine_Jaeger",
+      "102.Western_Wood_Pewee",
+      "103.Sayornis",
+      "105.Whip_poor_Will",
+      "107.Common_Raven",
+      "115.Brewer_Sparrow",
+      "119.Field_Sparrow",
+      "123.Henslow_Sparrow",
+      "124.Le_Conte_Sparrow",
+      "128.Seaside_Sparrow",
+      "136.Barn_Swallow",
+      "137.Cliff_Swallow",
+      "141.Artic_Tern",
+      "143.Caspian_Tern",
+      "144.Common_Tern",
+      "145.Elegant_Tern",
+      "146.Forsters_Tern",
+      "147.Least_Tern",
+      "167.Hooded_Warbler",
+      "174.Palm_Warbler"
+    ],
+    "count": 40,
+    "selection_rule": {
+      "class_score": "h_i = max_{j != i} S_ij",
+      "pair_score": "S_ij = 0.5*(C_ij/n_i + C_ji/n_j), i != j; S_ii = 0",
+      "prediction_label_space": "all_classes",
+      "tie_break": [
+        "class_mean_cross_entropy_descending",
+        "class_id_ascending"
+      ]
+    },
+    "selection_split": "validation",
+    "selection_order": [
+      63,
+      58,
+      123,
+      26,
+      122,
+      65,
+      8,
+      59,
+      143,
+      70,
+      140,
+      29,
+      24,
+      104,
+      39,
+      0,
+      2,
+      101,
+      106,
+      71,
+      22,
+      21,
+      42,
+      136,
+      61,
+      28,
+      173,
+      144,
+      114,
+      36,
+      166,
+      142,
+      64,
+      146,
+      102,
+      127,
+      145,
+      118,
+      135,
+      48
+    ],
+    "selection_warning": "Teacher-defined subset; few validation samples per class can make selection unstable.",
+    "baseline_sha256": "3ceffe27b7d41a711937961e117a28d95b2d5611be4dc473969155b78620f207"
+  },
+  "baselines": {
+    "42": {
+      "checkpoint": {
+        "contract_id": "3fc447e486956ab836f093b35df4d69da4853880c0dff15b1263bcd0526dbd54",
+        "kind": "baseline",
+        "model_digest": "3390e70713bfd47902b23b8b403d262827b4307bc3438db0504dc46254fd6e69",
+        "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/students/baseline/seed_42/best.pt",
+        "seed": 42,
+        "sha256": "f1c5b32a03103e1c67599ef131de3d6d72c4a17ac6ea9c2aef5a1871ed16dd6b"
+      },
+      "contract": {
+        "code_id": "39bb09857f02169e49f163985836161c7643d418f1c6b7b5f5b2e34ac5c77dea",
+        "config": {
+          "amp": true,
+          "batch_size": 16,
+          "checkpoint_selection": "validation_overall_accuracy",
+          "cub_validation_per_class": 6,
+          "data_profile": "team_cub_shared851a48b_pad224_v1",
+          "dataset": "cub200",
+          "datasets": [
+            "cub200"
+          ],
+          "effective_batch_size": 64,
+          "eval_resize": 224,
+          "experiment_id": "team_cub_shared851a48b_pad224_native_v1",
+          "hard_class_fraction": 0.2,
+          "hard_margin_pp": 2.0,
+          "head_epochs": 5,
+          "image_size": 224,
+          "kd_alpha": 0.5,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "num_classes": 200,
+          "num_workers": 2,
+          "overall_margin_pp": 1.0,
+          "pruning_applied": false,
+          "schema_version": 1,
+          "split_seed": 42,
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "student_architecture": "mobilenet_v3_large",
+          "student_epochs": 60,
+          "student_lr": 0.0003,
+          "student_seeds": [
+            42,
+            43,
+            44
+          ],
+          "student_weight_decay": 0.0001,
+          "student_weights": "IMAGENET1K_V2",
+          "teacher_backbone_lr": 5e-05,
+          "teacher_finetune_epochs": 40,
+          "teacher_head_lr": 0.0005,
+          "teacher_seed": 20261013,
+          "teacher_sizes": [
+            "tiny",
+            "small",
+            "base"
+          ],
+          "teacher_source_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+          "teacher_weight_decay": 0.05,
+          "team_shared_split_sha256": {
+            "test_ids.txt": "de2dd4ab1b483bdce28c72d2290243ced14a4f3181b23426c76e82c42ebfcfe5",
+            "train_ids.txt": "539eedcc691bd889e59106d8f9b167b4481f2b5461413148920a4018407024f9",
+            "validation_ids.txt": "45e0b821855a851c3d17d0b5d1c85ee854e388aeb0971a6a68e176798504780d"
+          },
+          "team_source_commit": "851a48b7d7399a96c31d89d73d9b5cb98dd92b76",
+          "temperature": 4.0,
+          "training_crop_scale": [
+            0.6,
+            1.0
+          ],
+          "warmup_epochs": 5
+        },
+        "job": "cub200/baseline",
+        "schema_version": 1,
+        "seed": 42,
+        "source": {
+          "student_initial_digest": "4e1a55fb6dbf097248ae9f76cada284e9bd79813d9a7c5f59be06fda546c5ebf"
+        },
+        "split_id": "1292a6044619289af8f27b729d6fa20e7afbe8f6a382c359638c14d6caba28c9"
+      },
+      "epoch": 36,
+      "model_spec": {
+        "architecture": "mobilenet_v3_large",
+        "dropout": 0.2,
+        "kind": "student",
+        "num_classes": 200,
+        "schema_version": 1,
+        "test_fixture": false,
+        "width_mult": 1.0
+      }
+    },
+    "43": {
+      "checkpoint": {
+        "contract_id": "c0e5d7a812b8560d4e1c04f4672ebe346a12a65456e4846b2df644cf3f7df472",
+        "kind": "baseline",
+        "model_digest": "8317d2e5920977777dc534c94cbee53cf7f9367052f25e8b849ed118cfd671f4",
+        "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/students/baseline/seed_43/best.pt",
+        "seed": 43,
+        "sha256": "6256050264a4a54f28f7df2c7f4b57e1f131c9cd8faf3a3b3e63d07f9fb0f535"
+      },
+      "contract": {
+        "code_id": "39bb09857f02169e49f163985836161c7643d418f1c6b7b5f5b2e34ac5c77dea",
+        "config": {
+          "amp": true,
+          "batch_size": 16,
+          "checkpoint_selection": "validation_overall_accuracy",
+          "cub_validation_per_class": 6,
+          "data_profile": "team_cub_shared851a48b_pad224_v1",
+          "dataset": "cub200",
+          "datasets": [
+            "cub200"
+          ],
+          "effective_batch_size": 64,
+          "eval_resize": 224,
+          "experiment_id": "team_cub_shared851a48b_pad224_native_v1",
+          "hard_class_fraction": 0.2,
+          "hard_margin_pp": 2.0,
+          "head_epochs": 5,
+          "image_size": 224,
+          "kd_alpha": 0.5,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "num_classes": 200,
+          "num_workers": 2,
+          "overall_margin_pp": 1.0,
+          "pruning_applied": false,
+          "schema_version": 1,
+          "split_seed": 42,
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "student_architecture": "mobilenet_v3_large",
+          "student_epochs": 60,
+          "student_lr": 0.0003,
+          "student_seeds": [
+            42,
+            43,
+            44
+          ],
+          "student_weight_decay": 0.0001,
+          "student_weights": "IMAGENET1K_V2",
+          "teacher_backbone_lr": 5e-05,
+          "teacher_finetune_epochs": 40,
+          "teacher_head_lr": 0.0005,
+          "teacher_seed": 20261013,
+          "teacher_sizes": [
+            "tiny",
+            "small",
+            "base"
+          ],
+          "teacher_source_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+          "teacher_weight_decay": 0.05,
+          "team_shared_split_sha256": {
+            "test_ids.txt": "de2dd4ab1b483bdce28c72d2290243ced14a4f3181b23426c76e82c42ebfcfe5",
+            "train_ids.txt": "539eedcc691bd889e59106d8f9b167b4481f2b5461413148920a4018407024f9",
+            "validation_ids.txt": "45e0b821855a851c3d17d0b5d1c85ee854e388aeb0971a6a68e176798504780d"
+          },
+          "team_source_commit": "851a48b7d7399a96c31d89d73d9b5cb98dd92b76",
+          "temperature": 4.0,
+          "training_crop_scale": [
+            0.6,
+            1.0
+          ],
+          "warmup_epochs": 5
+        },
+        "job": "cub200/baseline",
+        "schema_version": 1,
+        "seed": 43,
+        "source": {
+          "student_initial_digest": "a561243b8f2c7ff1a6aecb00f77684505c3fd30cc51e20863c684f36538d79fd"
+        },
+        "split_id": "1292a6044619289af8f27b729d6fa20e7afbe8f6a382c359638c14d6caba28c9"
+      },
+      "epoch": 58,
+      "model_spec": {
+        "architecture": "mobilenet_v3_large",
+        "dropout": 0.2,
+        "kind": "student",
+        "num_classes": 200,
+        "schema_version": 1,
+        "test_fixture": false,
+        "width_mult": 1.0
+      }
+    },
+    "44": {
+      "checkpoint": {
+        "contract_id": "a127267d3c698d938e975c865f1d7b8cb5060a5b9863b383552f07e553e1b220",
+        "kind": "baseline",
+        "model_digest": "fbe807f6d023b33d48bcf25bb03c162ff10a9188bc9b5e32bdc28c584191dae8",
+        "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/students/baseline/seed_44/best.pt",
+        "seed": 44,
+        "sha256": "02220d5239fc2703112dd9fef8cd84f6ce2a1a8eac157f71bce491212fe4a143"
+      },
+      "contract": {
+        "code_id": "39bb09857f02169e49f163985836161c7643d418f1c6b7b5f5b2e34ac5c77dea",
+        "config": {
+          "amp": true,
+          "batch_size": 16,
+          "checkpoint_selection": "validation_overall_accuracy",
+          "cub_validation_per_class": 6,
+          "data_profile": "team_cub_shared851a48b_pad224_v1",
+          "dataset": "cub200",
+          "datasets": [
+            "cub200"
+          ],
+          "effective_batch_size": 64,
+          "eval_resize": 224,
+          "experiment_id": "team_cub_shared851a48b_pad224_native_v1",
+          "hard_class_fraction": 0.2,
+          "hard_margin_pp": 2.0,
+          "head_epochs": 5,
+          "image_size": 224,
+          "kd_alpha": 0.5,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "num_classes": 200,
+          "num_workers": 2,
+          "overall_margin_pp": 1.0,
+          "pruning_applied": false,
+          "schema_version": 1,
+          "split_seed": 42,
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "student_architecture": "mobilenet_v3_large",
+          "student_epochs": 60,
+          "student_lr": 0.0003,
+          "student_seeds": [
+            42,
+            43,
+            44
+          ],
+          "student_weight_decay": 0.0001,
+          "student_weights": "IMAGENET1K_V2",
+          "teacher_backbone_lr": 5e-05,
+          "teacher_finetune_epochs": 40,
+          "teacher_head_lr": 0.0005,
+          "teacher_seed": 20261013,
+          "teacher_sizes": [
+            "tiny",
+            "small",
+            "base"
+          ],
+          "teacher_source_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+          "teacher_weight_decay": 0.05,
+          "team_shared_split_sha256": {
+            "test_ids.txt": "de2dd4ab1b483bdce28c72d2290243ced14a4f3181b23426c76e82c42ebfcfe5",
+            "train_ids.txt": "539eedcc691bd889e59106d8f9b167b4481f2b5461413148920a4018407024f9",
+            "validation_ids.txt": "45e0b821855a851c3d17d0b5d1c85ee854e388aeb0971a6a68e176798504780d"
+          },
+          "team_source_commit": "851a48b7d7399a96c31d89d73d9b5cb98dd92b76",
+          "temperature": 4.0,
+          "training_crop_scale": [
+            0.6,
+            1.0
+          ],
+          "warmup_epochs": 5
+        },
+        "job": "cub200/baseline",
+        "schema_version": 1,
+        "seed": 44,
+        "source": {
+          "student_initial_digest": "bff7363af2d07794932b57c3f375f6e2082a1195fd7d83f8570fa599e3458307"
+        },
+        "split_id": "1292a6044619289af8f27b729d6fa20e7afbe8f6a382c359638c14d6caba28c9"
+      },
+      "epoch": 33,
+      "model_spec": {
+        "architecture": "mobilenet_v3_large",
+        "dropout": 0.2,
+        "kind": "student",
+        "num_classes": 200,
+        "schema_version": 1,
+        "test_fixture": false,
+        "width_mult": 1.0
+      }
+    }
+  }
+}
