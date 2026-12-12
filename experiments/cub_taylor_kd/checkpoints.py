@@ -31,9 +31,13 @@ def load_teacher_export(path, *, expected_sha256, repo_root, extract_parent='/co
     import torch
 
     value = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
+    spec_info = value['pruning_spec']
+    # 0은 채널 제거 없이 같은 회복 학습을 받은 B0-recovered이며 모든 block이 원래 폭이어야 한다.
+    dense = all(b['hidden'] == b['original_hidden'] for b in spec_info.get('blocks', []))
     if (value['num_classes'] != 200
-            or value['pruning_spec'].get('schema') != 'original_index_layout.v1'
-            or value['pruning_spec'].get('target_percent') not in (30, 50, 70)):
+            or spec_info.get('schema') != 'original_index_layout.v1'
+            or spec_info.get('target_percent') not in (0, 30, 50, 70)
+            or (spec_info.get('target_percent') == 0 and not dense)):
         raise ValueError('CUB Taylor Teacher export 형식이 아닙니다.')
     names = value['config']['source_B0']['class_names']
     if value['class_names'] != {index: name for index, name in enumerate(names)} or len(names) != 200:
