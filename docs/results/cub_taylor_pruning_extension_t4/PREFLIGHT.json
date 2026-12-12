@@ -1,0 +1,9 @@
+{
+  "state": "pass",
+  "initials": [],
+  "image_counts": {
+    "train": 4794,
+    "val": 1200,
+    "test": 5794
+  }
+}

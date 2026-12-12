@@ -1,0 +1,9 @@
+{
+  "condition": "B75",
+  "target_percent": 75,
+  "parameters": 24901064,
+  "teacher_student_ratio": 5.585412333857906,
+  "fp32_weight_bytes": 99604256,
+  "fp32_weight_mib": 94.99002075195312,
+  "actual_hidden_removal_pct": 75.0
+}

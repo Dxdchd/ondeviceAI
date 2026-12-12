@@ -1,0 +1,6 @@
+condition,pruning_pct,cumulative_recovery_epochs,validation_accuracy_pct,validation_loss,parameters,actual_hidden_removal_pct,best,last
+B75,75,85,76.91666666666667,1.1130327204228383,24901064,75.0,teachers/B75/best.pt,teachers/B75/last_model.pt
+B80,80,90,73.5,1.2662206558143376,20726462,79.9783909574468,teachers/B80/best.pt,teachers/B80/last_model.pt
+B85,85,95,68.75,1.394708636705154,16544942,84.96509308510637,teachers/B85/best.pt,teachers/B85/last_model.pt
+B90,90,100,59.25,1.723588562592115,12336518,89.98503989361703,teachers/B90/best.pt,teachers/B90/last_model.pt
+B95,95,105,43.583333333333336,2.304640737191758,8154998,94.9717420212766,teachers/B95/best.pt,teachers/B95/last_model.pt
