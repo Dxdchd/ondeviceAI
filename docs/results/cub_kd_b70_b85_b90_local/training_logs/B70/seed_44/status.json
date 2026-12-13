@@ -1,0 +1,21 @@
+{
+  "state": "complete",
+  "completed_epochs": 60,
+  "planned_epochs": 60,
+  "best": {
+    "file": "best.pt",
+    "sha256": "966fae3b61d3cd960318a46d17afd79008581101ad4139ecf4438be9fec797d2",
+    "bytes": 18022799
+  },
+  "last": {
+    "file": "last_model.pt",
+    "sha256": "ad2ce4f7e574219a99b16fa70085c212ecfccdcd3047b7b2d735796785cb348a",
+    "bytes": 18022671
+  },
+  "selected_epoch": 27,
+  "validation": {
+    "accuracy_pct": 73.25,
+    "loss": 1.180191422961914
+  },
+  "model_digest": "f26e3bdd9e2292b57ff62c3836a4d1604697b59b9da81ae33a0c803c48e2d6f4"
+}

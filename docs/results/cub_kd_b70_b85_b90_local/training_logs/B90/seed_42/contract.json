@@ -1,0 +1,44 @@
+{
+  "job": "KD_B90_42",
+  "gpu": "RTX 5070 Ti",
+  "source": {
+    "teacher": {
+      "file": "best.pt",
+      "sha256": "2ac3274d8dee799d1f5b6df8e1c30f126b053683fe22f7c14bf172e716a519e9"
+    },
+    "initial": {
+      "contract_id": "8bc4e1bee48942b81ea4304eff334d082a9dfa48077ec1f3bed436cd0735a78f",
+      "kind": "initial",
+      "model_digest": "4e1a55fb6dbf097248ae9f76cada284e9bd79813d9a7c5f59be06fda546c5ebf",
+      "path": "/content/drive/MyDrive/온디바이스AI/TeacherSizeKD_TeamCUB_851a48b_v1/results/main/cub200/student_initializations/seed_42.pt",
+      "seed": 42,
+      "sha256": "1ea27472fbef8818bdd41a77e12f68b3179a559805f30b5ea55a7ac3037de32f"
+    }
+  },
+  "train_spec": {
+    "mode": "kd",
+    "epochs": 60,
+    "seed": 42,
+    "batch_size": 16,
+    "effective_batch_size": 64,
+    "lr": 0.0003,
+    "head_lr": 0.0003,
+    "weight_decay": 0.0001,
+    "stream_offset": 0,
+    "num_workers": 2,
+    "amp": true,
+    "eval_batch_size": 16
+  },
+  "model_spec": {
+    "architecture": "mobilenet_v3_large",
+    "dropout": 0.2,
+    "kind": "student",
+    "num_classes": 200,
+    "schema_version": 1,
+    "test_fixture": false,
+    "width_mult": 1.0
+  },
+  "layout": null,
+  "fixture": false,
+  "device": "cuda"
+}
